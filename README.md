@@ -16,7 +16,8 @@ Turniket integratsiyasi + ota-onalarga Telegram xabar + obuna tizimi.
 
 - `/register <id> <telefon>` — telefon raqami tekshiriladi
 - `TURNSTILE_IP_WHITELIST` — faqat turniket IP laridan webhook
-- To'lov havolasi tasodifiy token: `/pay/abc123...`
+- To'lov havolasi faqat tasodifiy token bilan ochiladi: `/pay/abc123...`
+  (raqamli ID — `/pay/1` — qabul qilinmaydi, begona buyurtmani ochib bo'lmaydi)
 - PostgreSQL + `scripts/backup_db.py` zaxira nusxa
 - Production: `deploy/PRODUCTION.md` (HTTPS, nginx, Let's Encrypt)
 
@@ -47,6 +48,14 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 ```
 
 `.env` da `TURNSTILE_IP_WHITELIST=192.168.1.10` — faqat shu IP dan qabul qiladi.
+
+## Testlar
+
+```
+venv\Scripts\activate
+pip install pytest
+python -m pytest tests/ -v
+```
 
 ## Production
 
