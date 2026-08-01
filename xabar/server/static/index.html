@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XABAR — Maktab e'lonlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">XABAR</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="teacher">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">XABAR</p>
+      <h1>Maktab e'lonlari — ochiq va tartibli.</h1>
+      <p class="lede">O‘qituvchi yozadi, ota-ona doska kodi orqali o‘qiydi: yig‘ilish, ta'til, tadbir va muhim eslatmalar.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">E'lonlarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="teacher">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">Doska kodini kiriting — pinlangan va yangi e'lonlar chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Doska kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AXABR" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AXABR</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-teacher" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, doska yarating va e'lon joylang.</p>
+
+      <div id="teacher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nilufar Qodirova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="teacher-desk" hidden>
+        <div class="desk-head">
+          <p id="teacher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi doska</h3>
+          <label>
+            <span>Doska nomi</span>
+            <input name="name" required placeholder="8-B sinf e'lonlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <button class="btn primary" type="submit">Doska yaratish</button>
+        </form>
+
+        <form id="post-form" class="stack-form compact">
+          <h3>Yangi e'lon</h3>
+          <label>
+            <span>Doska</span>
+            <select name="boardId" id="post-board" required></select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Ota-onalar yig‘ilishi" />
+          </label>
+          <label>
+            <span>Matn</span>
+            <textarea name="body" required minlength="2" maxlength="2000" rows="4" placeholder="Sanasi, joyi va qisqa ma'lumot..."></textarea>
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="category" id="post-category" required>
+              <option value="umumiy">Umumiy</option>
+              <option value="tadbir">Tadbir</option>
+              <option value="tatil">Ta'til</option>
+              <option value="muhim">Muhim</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="pinned" />
+            <span>Yuqoriga pinlash</span>
+          </label>
+          <button class="btn primary" type="submit">E'lon joylash</button>
+        </form>
+
+        <p id="teacher-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>XABAR · Maktab Xabarnoma oilasiga mos oddiy e'lon doskasi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
