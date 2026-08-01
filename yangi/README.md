@@ -22,18 +22,48 @@ O‘zbekiston uchun donorlar va qon qidirayotgan bemor/shifoxonalarni **qon guru
 
 ## Ishga tushirish
 
+### Web + API (tez demo)
+
 ```bash
-cd F:\yagi
+# loyiha ildizidan
+python yangi/start_web.py
+```
+
+Brauzerda oching: **http://localhost:8100**
+
+- SMS o‘rniga demo OTP ekranda ko‘rsatiladi
+- Qon so‘rovi → mos donorlar (qon guruhi + masofa)
+- Tariflar sahifasi
+
+### Mobil (Expo)
+
+```bash
+cd yangi
 npm install
 npx expo start
 ```
 
-Keyin QR kodni Expo Go ilovasida oching yoki `w` (web) bosing.
+Keyin QR kodni Expo Go ilovasida oching.
+
+### Testlar
+
+```bash
+python -m pytest yangi/server/tests -q
+```
+
+## Loyiha tuzilishi
+
+| Papka | Vazifa |
+|-------|--------|
+| `src/` | Expo mobil ilova |
+| `server/` | FastAPI backend + web UI |
+| `server/static/` | Brauzer demo (HTML/CSS/JS) |
+| `start_web.py` | Web serverni ishga tushirish |
 
 ## Keyingi qadamlar
 
 1. Haqiqiy SMS gateway (Eskiz.uz)
 2. Payme / Click to‘lov
-3. Backend (API + PostgreSQL)
+3. PostgreSQL saqlash
 4. Push notification (Expo Notifications)
 5. Haqiqiy GPS (expo-location)
