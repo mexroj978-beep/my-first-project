@@ -1,0 +1,1 @@
+"""OVQAT — maktab oshxona menyusi."""

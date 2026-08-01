@@ -61,3 +61,9 @@ Batafsil: **deploy/PRODUCTION.md**
 | scripts/seed.py | Namuna ma'lumotlar |
 | scripts/backup_db.py | DB zaxira nusxasi |
 | deploy/PRODUCTION.md | HTTPS, PostgreSQL, nginx |
+
+## Qo‘shimcha dasturlar
+
+| Dastur | Vazifa | Ishga tushirish |
+|--------|--------|-----------------|
+| `ovqat/` | Maktab oshxona menyusi | `python ovqat/start.py` → http://localhost:8700 |

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OVQAT — Maktab oshxona menyusi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">OVQAT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="manager">Oshxona</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">OVQAT</p>
+      <h1>Bugun oshxonada nima bor — bir qarashda.</h1>
+      <p class="lede">Oshxona menyuni joylaydi, ota-ona kod orqali nonushta, tushlik va poldnikni ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Menyuni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="manager">Oshxona paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">Oshxona kodini kiriting — bugungi va kelgusi kunlar menyusi chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Oshxona kodi</span>
+          <input name="code" id="canteen-code" maxlength="12" placeholder="7AOVQT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AOVQT</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-manager" hidden>
+      <h2>Oshxona</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, oshxona yarating va kunlik menyu joylang.</p>
+
+      <div id="manager-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="manager-desk" hidden>
+        <div class="desk-head">
+          <p id="manager-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="canteen-form" class="stack-form compact">
+          <h3>Yangi oshxona</h3>
+          <label>
+            <span>Oshxona nomi</span>
+            <input name="name" required placeholder="12-son maktab oshxonasi" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <button class="btn primary" type="submit">Oshxona yaratish</button>
+        </form>
+
+        <form id="menu-form" class="stack-form compact">
+          <h3>Yangi menyu</h3>
+          <label>
+            <span>Oshxona</span>
+            <select name="canteenId" id="menu-canteen" required></select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="day" id="menu-day" type="date" required />
+          </label>
+          <label>
+            <span>Ovqat turi</span>
+            <select name="mealType" id="menu-meal" required>
+              <option value="nonushta">Nonushta</option>
+              <option value="tushlik" selected>Tushlik</option>
+              <option value="poldnik">Poldnik</option>
+            </select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Asosiy tushlik" />
+          </label>
+          <label>
+            <span>Taomlar</span>
+            <textarea name="dishes" required minlength="2" maxlength="1000" rows="3" placeholder="Sho‘rva, kotlet, salat, kompot..."></textarea>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="12:30–13:10" />
+          </label>
+          <label class="check">
+            <input type="checkbox" name="vegetarian" />
+            <span>Vegetarian / go‘shtsiz</span>
+          </label>
+          <button class="btn primary" type="submit">Menyu joylash</button>
+        </form>
+
+        <p id="manager-msg" class="msg" hidden></p>
+        <div id="canteens-list" class="canteens"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>OVQAT · Maktab Xabarnoma oilasiga mos oshxona menyusi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
