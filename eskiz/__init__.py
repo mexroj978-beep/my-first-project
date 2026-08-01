@@ -1,0 +1,1 @@
+"""ESKIZ — maktab dars jadvali."""
