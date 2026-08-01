@@ -1,0 +1,1 @@
+"""KITOB — maktab kutubxonasi dasturi."""
