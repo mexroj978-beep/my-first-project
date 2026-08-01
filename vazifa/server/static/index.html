@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VAZIFA — Maktab uy vazifalari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">VAZIFA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="teacher">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">VAZIFA</p>
+      <h1>Uy vazifasi — bir joyda, aniq muddat bilan.</h1>
+      <p class="lede">O‘qituvchi joylaydi, ota-ona sinf kodi orqali ko‘radi. Maktab Xabarnoma ekotizimiga mos oddiy vosita.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Sinf kodini ochish</button>
+        <button type="button" class="btn ghost" data-view="teacher">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">Sinf kodini kiriting — bugungi vazifalar chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Sinf kodi</span>
+          <input name="code" id="class-code" maxlength="8" placeholder="7ADEMO" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ADEMO</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-teacher" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, sinf yarating va vazifa joylang.</p>
+
+      <div id="teacher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="teacher-desk" hidden>
+        <div class="desk-head">
+          <p id="teacher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="class-form" class="stack-form compact">
+          <h3>Yangi sinf</h3>
+          <label>
+            <span>Sinf nomi</span>
+            <input name="name" required placeholder="8-B sinf" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <button class="btn primary" type="submit">Sinf yaratish</button>
+        </form>
+
+        <div id="classes-list" class="classes"></div>
+
+        <form id="assignment-form" class="stack-form" hidden>
+          <h3>Vazifa joylash</h3>
+          <label>
+            <span>Sinf</span>
+            <select name="classId" id="assign-class" required></select>
+          </label>
+          <label>
+            <span>Fan</span>
+            <select name="subject" id="assign-subject" required></select>
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required maxlength="120" placeholder="Kasrlar ustida amallar" />
+          </label>
+          <label>
+            <span>Tavsif</span>
+            <textarea name="description" required rows="3" maxlength="2000" placeholder="Qaysi mashqlar, nima topshirish kerak..."></textarea>
+          </label>
+          <label>
+            <span>Muddat</span>
+            <input name="dueDate" type="date" required />
+          </label>
+          <button class="btn primary" type="submit">Joylash</button>
+        </form>
+        <p id="teacher-msg" class="msg" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>VAZIFA v1.0</span>
+    <span>Maktab uy vazifalari</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
