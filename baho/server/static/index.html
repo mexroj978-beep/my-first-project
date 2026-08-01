@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BAHO — Elektron jurnal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">BAHO</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="teacher">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">BAHO</p>
+      <h1>Baholar — ochiq, aniq, bir qarashda.</h1>
+      <p class="lede">O‘qituvchi jurnalga yozadi, ota-ona o‘quvchi kodi bilan o‘rtacha va fanlar bo‘yicha natijani ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Bahoni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="teacher">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">O‘quvchi kodini kiriting — jurnal va o‘rtacha baho chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>O‘quvchi kodi</span>
+          <input name="code" id="student-code" maxlength="12" placeholder="ALI7A" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">ALI7A</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-teacher" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, sinf va o‘quvchi qo‘shing, baho qo‘ying.</p>
+
+      <div id="teacher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Sardor Aliyev" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="teacher-desk" hidden>
+        <div class="desk-head">
+          <p id="teacher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="class-form" class="stack-form compact">
+          <h3>Yangi sinf</h3>
+          <label>
+            <span>Sinf nomi</span>
+            <input name="name" required placeholder="8-B sinf" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <button class="btn primary" type="submit">Sinf yaratish</button>
+        </form>
+
+        <div id="classes-list" class="classes"></div>
+
+        <form id="student-form" class="stack-form" hidden>
+          <h3>O‘quvchi qo‘shish</h3>
+          <label>
+            <span>Sinf</span>
+            <select name="classId" id="student-class" required></select>
+          </label>
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required maxlength="80" placeholder="Ali Valiyev" />
+          </label>
+          <label>
+            <span>Kod (ixtiyoriy)</span>
+            <input name="code" maxlength="12" placeholder="ALI8B" />
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <form id="grade-form" class="stack-form" hidden>
+          <h3>Baho qo‘yish</h3>
+          <label>
+            <span>O‘quvchi</span>
+            <select name="studentId" id="grade-student" required></select>
+          </label>
+          <label>
+            <span>Fan</span>
+            <select name="subject" id="grade-subject" required></select>
+          </label>
+          <label>
+            <span>Baho</span>
+            <select name="score" id="grade-score" required>
+              <option value="5">5 — a’lo</option>
+              <option value="4">4 — yaxshi</option>
+              <option value="3">3 — qoniqarli</option>
+              <option value="2">2 — qoniqarsiz</option>
+            </select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="date" id="grade-date" type="date" required />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <input name="note" maxlength="200" placeholder="Nazorat ishi" />
+          </label>
+          <button class="btn primary" type="submit">Saqlash</button>
+        </form>
+
+        <p id="teacher-msg" class="msg" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

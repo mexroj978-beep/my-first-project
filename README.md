@@ -52,6 +52,14 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Qo‘shimcha dasturlar
+
+| Papka | Dastur | Ishga tushirish |
+|-------|--------|-----------------|
+| `baho/` | **BAHO** — elektron jurnal (baholar) | `python baho/start.py` → :8300 |
+| `yangi/` | **YAGI** — qon donorlari (Expo) | `cd yangi && npx expo start` |
+| `vazifa/` | **VAZIFA** — uy vazifalari (agar branchda bo‘lsa) | `python vazifa/start.py` → :8200 |
+
 ## Fayllar
 
 | Fayl | Vazifa |
@@ -61,3 +69,4 @@ Batafsil: **deploy/PRODUCTION.md**
 | scripts/seed.py | Namuna ma'lumotlar |
 | scripts/backup_db.py | DB zaxira nusxasi |
 | deploy/PRODUCTION.md | HTTPS, PostgreSQL, nginx |
+| baho/README.md | Elektron jurnal dasturi |
