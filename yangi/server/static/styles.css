@@ -1,0 +1,436 @@
+:root {
+  --blood: #9b1d2e;
+  --blood-deep: #3d0a14;
+  --ink: #0f1419;
+  --ink-soft: #3d4a57;
+  --mist: #e8f1ef;
+  --teal: #0f6b5c;
+  --teal-soft: #cfe8e2;
+  --sand: #f2ebe3;
+  --white: #ffffff;
+  --line: rgba(15, 20, 25, 0.1);
+  --shadow: 0 24px 60px rgba(61, 10, 20, 0.18);
+  --font-display: "Syne", sans-serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #1a0b10;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(155, 29, 46, 0.55), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 20%, rgba(15, 107, 92, 0.35), transparent 50%),
+    linear-gradient(165deg, #1a0b10 0%, #2a1218 40%, #0f1a18 100%);
+}
+
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  color: var(--white);
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.hero {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+  animation: fade-up 0.8s ease both;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: 0 0 1rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  animation: brand-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 0.75rem;
+  max-width: 18ch;
+}
+
+.lede {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 36ch;
+  margin: 0 0 1.75rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 14px;
+  padding: 0.9rem 1.35rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: var(--white);
+  color: var(--blood-deep);
+}
+
+.btn.teal {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--white);
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.hero-visual {
+  position: relative;
+  height: min(52vh, 420px);
+  display: grid;
+  place-items: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: min(70vw, 320px);
+  height: min(70vw, 320px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 60% 70%, rgba(15, 107, 92, 0.35), transparent 45%),
+    rgba(155, 29, 46, 0.35);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
+.pulse-core {
+  position: relative;
+  z-index: 1;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--blood);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.section {
+  padding: 2rem 0 3rem;
+  animation: fade-up 0.55s ease both;
+}
+
+.section h2,
+.app-shell h2 {
+  font-family: var(--font-display);
+  color: var(--white);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0 0 0.5rem;
+}
+
+.section-lede {
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 48ch;
+  margin: 0 0 1.5rem;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.plan {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 1.25rem;
+  color: var(--white);
+}
+
+.plan.highlight {
+  background: linear-gradient(160deg, rgba(155, 29, 46, 0.45), rgba(15, 107, 92, 0.28));
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.plan h3 {
+  font-family: var(--font-display);
+  margin: 0 0 0.35rem;
+}
+
+.plan .price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.plan ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+}
+
+.panel {
+  background: var(--sand);
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  max-width: 520px;
+}
+
+.panel h2 {
+  color: var(--ink);
+  font-size: 1.55rem;
+}
+
+.panel p {
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  background: var(--white);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.demo-code {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+}
+
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.match {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: fade-up 0.4s ease both;
+}
+
+.match strong {
+  display: block;
+}
+
+.match .meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.badge {
+  align-self: start;
+  background: var(--mist);
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+}
+
+.error {
+  color: var(--blood);
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 1rem;
+  }
+
+  .hero-visual {
+    order: -1;
+    height: 240px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    gap: 0.8rem;
+  }
+}

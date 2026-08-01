@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YAGI — Qon donorlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#/" data-link>YAGI</a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-link>Bosh sahifa</a>
+      <a href="#/pricing" data-link>Tariflar</a>
+      <a href="#/app" data-link id="nav-app">Kirish</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <template id="tpl-home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="brand-mark">YAGI</p>
+        <h1>Donorlar va bemorlarni bir joyda bog‘laymiz</h1>
+        <p class="lede">Qon guruhi va joylashuv bo‘yicha zudlik bilan mos donor toping.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#/app" data-link>Boshlash</a>
+          <a class="btn ghost" href="#/pricing" data-link>Tariflarni ko‘rish</a>
+        </div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Qon donorligi vizuali">
+        <div class="pulse-ring"></div>
+        <div class="pulse-core">O−</div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-pricing">
+    <section class="section">
+      <h2>Tariflar</h2>
+      <p class="section-lede">Asosiy shoshilinch so‘rov bepul qoladi; daromad shifoxona obunasi va tezlashtirishdan.</p>
+      <div class="plan-grid" id="plan-grid"></div>
+    </section>
+  </template>
+
+  <template id="tpl-app">
+    <section class="section app-shell">
+      <div id="app-panel"></div>
+    </section>
+  </template>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

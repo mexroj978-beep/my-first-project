@@ -61,3 +61,15 @@ Batafsil: **deploy/PRODUCTION.md**
 | scripts/seed.py | Namuna ma'lumotlar |
 | scripts/backup_db.py | DB zaxira nusxasi |
 | deploy/PRODUCTION.md | HTTPS, PostgreSQL, nginx |
+| yangi/ | YAGI — qon donorlari mobil + web dasturi |
+
+## YAGI (yangi dastur)
+
+Qon donorlari va bemorlarni bog‘lovchi alohida ilova.
+
+```bash
+python yangi/start_web.py
+# http://localhost:8100
+```
+
+Batafsil: [yangi/README.md](yangi/README.md)
