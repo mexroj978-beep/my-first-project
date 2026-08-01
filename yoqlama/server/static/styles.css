@@ -1,0 +1,438 @@
+:root {
+  --ink: #0c1f33;
+  --ink-soft: #3d556c;
+  --paper: #eef2f7;
+  --mist: rgba(238, 242, 247, 0.9);
+  --accent: #2563a8;
+  --accent-deep: #163d6b;
+  --line: rgba(12, 31, 51, 0.12);
+  --danger: #b33a3a;
+  --ok: #1f7a4d;
+  --late: #b07a12;
+  --absent: #b33a3a;
+  --present-bg: rgba(31, 122, 77, 0.12);
+  --late-bg: rgba(176, 122, 18, 0.14);
+  --absent-bg: rgba(179, 58, 58, 0.12);
+  --font-display: "Source Serif 4", "Georgia", serif;
+  --font-body: "Sora", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(680px 400px at 8% -8%, rgba(37, 99, 168, 0.2), transparent 58%),
+    radial-gradient(520px 340px at 92% 8%, rgba(12, 31, 51, 0.1), transparent 55%),
+    linear-gradient(168deg, #dce6f2 0%, #eef2f7 42%, #d4e0ee 100%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(12, 31, 51, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 40% 15%, black 8%, transparent 70%);
+  opacity: 0.85;
+}
+
+@keyframes drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.035) translate3d(0, -10px, 0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes markIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nav-link,
+.linkish,
+.btn {
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-link {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.35rem;
+}
+
+.nav-link[aria-current="true"] {
+  color: var(--accent-deep);
+  background: rgba(37, 99, 168, 0.12);
+  font-weight: 600;
+}
+
+main {
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto 4rem;
+}
+
+.hero {
+  min-height: calc(100vh - 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0 3rem;
+  animation: rise 0.75s ease both;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 9vw, 5.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--accent-deep);
+  margin: 0 0 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  max-width: 18ch;
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.015em;
+}
+
+.lede,
+.sub {
+  max-width: 38ch;
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  padding: 0.7rem 1.15rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--accent-deep);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn.small {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.btn.danger {
+  background: transparent;
+  border-color: rgba(179, 58, 58, 0.35);
+  color: var(--danger);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.panel {
+  padding: 1.5rem 0 2rem;
+  animation: rise 0.55s ease both;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin: 0 0 0.4rem;
+}
+
+.panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.linkish {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-form,
+.stack-form {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0;
+  max-width: 420px;
+}
+
+.inline-form {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  max-width: 520px;
+}
+
+.stack-form.compact {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 0.4rem;
+  padding: 0.65rem 0.75rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(37, 99, 168, 0.35);
+  border-color: var(--accent);
+}
+
+.desk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.desk-head p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.classes {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.class-block {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  animation: rise 0.45s ease both;
+}
+
+.class-block h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.class-meta {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.student-list,
+.day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.student-list li,
+.day-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed rgba(12, 31, 51, 0.08);
+}
+
+.marks {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mark-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(12, 31, 51, 0.06);
+  animation: markIn 0.4s ease both;
+}
+
+.mark-row span {
+  font-weight: 500;
+}
+
+.result {
+  margin-top: 1.5rem;
+  animation: rise 0.5s ease both;
+}
+
+.result-head h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+}
+
+.result-head p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+}
+
+.stat {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.35rem;
+  background: rgba(37, 99, 168, 0.1);
+  color: var(--accent-deep);
+}
+
+.stat.keldi { background: var(--present-bg); color: var(--ok); }
+.stat.kelmadi { background: var(--absent-bg); color: var(--absent); }
+.stat.kechikdi { background: var(--late-bg); color: var(--late); }
+
+.day-block {
+  margin: 0 0 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  animation: markIn 0.45s ease both;
+}
+
+.day-block h4 {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.3rem;
+  text-transform: lowercase;
+}
+
+.badge.keldi { background: var(--present-bg); color: var(--ok); }
+.badge.kelmadi { background: var(--absent-bg); color: var(--absent); }
+.badge.kechikdi { background: var(--late-bg); color: var(--late); }
+
+.msg {
+  margin-top: 1rem;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.msg.error {
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .inline-form {
+    grid-template-columns: 1fr;
+  }
+
+  .mark-row {
+    grid-template-columns: 1fr;
+  }
+
+  .student-list li,
+  .day-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
