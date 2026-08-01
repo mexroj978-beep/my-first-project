@@ -3,16 +3,22 @@ import re
 
 
 def normalize_phone(phone: str | None) -> str | None:
-    """Raqamni 998XXXXXXXXX (12 raqam) formatiga keltiradi."""
+    """Raqamni 998XXXXXXXXX (12 raqam) formatiga keltiradi.
+
+    Milliy raqam 9 xonali: operator/hudud kodi (90, 91, 93, 94, 95, 97, 98, 99,
+    88, 77, 33, 71 ...) + 7 raqam.
+    """
     if not phone:
         return None
     digits = re.sub(r"\D", "", phone.strip())
-    if len(digits) == 9 and digits.startswith("9"):
-        return "998" + digits
+    if digits.startswith("00"):  # xalqaro prefiks: 00998...
+        digits = digits[2:]
     if len(digits) == 12 and digits.startswith("998"):
         return digits
-    if len(digits) == 11 and digits.startswith("8"):
-        return "998" + digits[1:]
+    if len(digits) == 10 and digits.startswith("8"):  # eski format: 8 90 123 45 67
+        digits = digits[1:]
+    if len(digits) == 9 and not digits.startswith("0"):
+        return "998" + digits
     return None
 
 
