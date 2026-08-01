@@ -1,9 +1,10 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+from app.models.types import UtcDateTime
 
 
 class Device(Base):
@@ -16,7 +17,7 @@ class Device(Base):
     location: Mapped[str] = mapped_column(String(200), default="Asosiy kirish")
     direction: Mapped[str] = mapped_column(String(10), default="in")
     is_active: Mapped[bool] = mapped_column(default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, server_default=func.now())
 
     school: Mapped["School"] = relationship(back_populates="devices")
 

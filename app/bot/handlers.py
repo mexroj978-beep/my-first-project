@@ -1,8 +1,6 @@
 import logging
-from datetime import datetime, timezone
 
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
@@ -13,6 +11,7 @@ from app.models.student import Student
 from app.services.payment import PaymentService
 from app.services.subscription import SubscriptionService
 from app.utils.phone import format_phone, normalize_phone, phones_match
+from app.utils.timeutil import utcnow
 
 log = logging.getLogger(__name__)
 
@@ -78,7 +77,7 @@ async def register(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         p.telegram_chat_id = chat
         p.telegram_username = update.effective_user.username
         if not p.bot_registered_at:
-            p.bot_registered_at = datetime.now(timezone.utc)
+            p.bot_registered_at = utcnow()
         await db.commit()
         cfg = await SubscriptionService.get_settings(db)
         st = SubscriptionService.status(p, cfg)

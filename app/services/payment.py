@@ -1,6 +1,5 @@
 import hashlib
 import logging
-from datetime import datetime, timezone
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,11 +9,10 @@ from app.models.payment import PaymentOrder
 from app.models.settings import AppSettings
 from app.services.subscription import SubscriptionService
 from app.services.telegram import TelegramService
+from app.utils.security import generate_access_token
+from app.utils.timeutil import utcnow
 
 logger = logging.getLogger(__name__)
-
-
-from app.utils.security import generate_access_token
 
 
 class PaymentService:
@@ -66,7 +64,7 @@ class PaymentService:
         if order.status == "paid":
             return
         order.status = "paid"
-        order.paid_at = datetime.now(timezone.utc)
+        order.paid_at = utcnow()
         order.external_id = ext_id
         parent = await db.get(Parent, order.parent_id)
         if not parent:

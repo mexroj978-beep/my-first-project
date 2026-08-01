@@ -1,5 +1,3 @@
-from datetime import datetime, timezone
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -11,6 +9,7 @@ from app.models.student import Student
 from app.schemas import TurnstileEvent
 from app.services.subscription import SubscriptionService
 from app.services.telegram import TelegramService
+from app.utils.timeutil import local_to_utc, utcnow
 
 
 class AttendanceService:
@@ -33,7 +32,7 @@ class AttendanceService:
         att = AttendanceEvent(
             student_id=student.id, device_id=device.id if device else None,
             direction=direction, card_id=ev.card_id,
-            event_time=ev.event_time or datetime.now(timezone.utc),
+            event_time=local_to_utc(ev.event_time) or utcnow(),
         )
         db.add(att)
         await db.flush()

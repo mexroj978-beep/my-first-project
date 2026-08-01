@@ -1,9 +1,10 @@
 from datetime import datetime
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, String, func
+from sqlalchemy import BigInteger, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+from app.models.types import UtcDateTime
 
 
 class Parent(Base):
@@ -14,10 +15,10 @@ class Parent(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     telegram_chat_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, index=True)
     telegram_username: Mapped[str | None] = mapped_column(String(100))
-    bot_registered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    subscription_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    bot_registered_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    subscription_until: Mapped[datetime | None] = mapped_column(UtcDateTime)
     is_active: Mapped[bool] = mapped_column(default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, server_default=func.now())
 
     students: Mapped[list["Student"]] = relationship(secondary="student_parents", back_populates="parents")
 

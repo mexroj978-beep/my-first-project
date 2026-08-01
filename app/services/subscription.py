@@ -1,9 +1,10 @@
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.parent import Parent
 from app.models.settings import AppSettings
+from app.utils.timeutil import as_utc, utcnow
 
 
 class SubscriptionService:
@@ -19,14 +20,16 @@ class SubscriptionService:
 
     @staticmethod
     def status(parent: Parent, settings: AppSettings) -> dict:
-        now = datetime.now(timezone.utc)
+        now = utcnow()
+        until = as_utc(parent.subscription_until)
+        registered = as_utc(parent.bot_registered_at)
         if not parent.telegram_chat_id:
             return {"code": "waiting", "label": "Kutilmoqda", "notify": False}
-        if parent.subscription_until and parent.subscription_until > now:
-            d = (parent.subscription_until - now).days
+        if until and until > now:
+            d = (until - now).days
             return {"code": "active", "label": f"Obuna faol ({d} kun)", "notify": True}
-        if parent.bot_registered_at:
-            end = parent.bot_registered_at + timedelta(days=settings.trial_days)
+        if registered:
+            end = registered + timedelta(days=settings.trial_days)
             if now < end:
                 d = (end - now).days + 1
                 return {"code": "trial", "label": f"Bepul sinov ({d} kun)", "notify": True}
@@ -35,9 +38,10 @@ class SubscriptionService:
 
     @staticmethod
     async def activate(db: AsyncSession, parent: Parent, settings: AppSettings, months: int = 1) -> None:
-        now = datetime.now(timezone.utc)
+        now = utcnow()
         period = timedelta(days=settings.subscription_period_days * months)
-        base = parent.subscription_until if parent.subscription_until and parent.subscription_until > now else now
+        until = as_utc(parent.subscription_until)
+        base = until if until and until > now else now
         parent.subscription_until = base + period
         if not parent.bot_registered_at:
             parent.bot_registered_at = now

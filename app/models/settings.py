@@ -1,9 +1,10 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Integer, String, Text, func
+from sqlalchemy import Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
+from app.models.types import UtcDateTime
 
 
 class AppSettings(Base):
@@ -18,4 +19,4 @@ class AppSettings(Base):
     payment_card_holder: Mapped[str | None] = mapped_column(String(100))
     payment_click_link: Mapped[str | None] = mapped_column(Text)
     payment_info: Mapped[str | None] = mapped_column(Text, default="To'lovdan keyin admin obunani faollashtiradi.")
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(UtcDateTime, server_default=func.now())

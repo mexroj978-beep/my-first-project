@@ -1,9 +1,9 @@
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from app.config import settings
 from app.models.device import Device
 from app.models.student import Student
+from app.utils.timeutil import to_local
 
 
 class TelegramService:
@@ -29,8 +29,7 @@ class TelegramService:
             return False
 
     def attendance_msg(self, student: Student, direction: str, event_time: datetime, device: Device | None) -> str:
-        tz = ZoneInfo(settings.timezone)
-        t = event_time.astimezone(tz)
+        t = to_local(event_time)
         if direction == "in":
             action, emoji = "maktabga <b>kirdi</b>", "🏫✅"
         else:
