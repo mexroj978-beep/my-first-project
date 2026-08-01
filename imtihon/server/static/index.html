@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IMTIHON — Maktab imtihon jadvali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">IMTIHON</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="teacher">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">IMTIHON</p>
+      <h1>Sana, fan va xona — bir ochiq jadvalda.</h1>
+      <p class="lede">O‘qituvchi imtihonlarni joylaydi, ota-ona doska kodi orqali kelgusi sinovlarni ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Jadvalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="teacher">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">Imtihon doskasi kodini kiriting — jadval va holat chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Doska kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AIMTN" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AIMTN</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-teacher" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, doska yarating va imtihonlarni boshqaring.</p>
+
+      <div id="teacher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilshod Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="teacher-desk" hidden>
+        <div class="desk-head">
+          <p id="teacher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi imtihon doskasi</h3>
+          <label>
+            <span>Doska nomi</span>
+            <input name="name" required placeholder="12-son maktab imtihonlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <button class="btn primary" type="submit">Doska yaratish</button>
+        </form>
+
+        <form id="exam-form" class="stack-form compact">
+          <h3>Yangi imtihon</h3>
+          <label>
+            <span>Doska</span>
+            <select name="boardId" id="exam-board" required></select>
+          </label>
+          <label>
+            <span>Fan</span>
+            <input name="subject" required minlength="2" maxlength="80" placeholder="Matematika" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="klass" required minlength="1" maxlength="20" placeholder="9-A" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="examDate" type="date" required />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="examType" id="exam-type" required>
+              <option value="yozma" selected>Yozma</option>
+              <option value="ogzaki">Og‘zaki</option>
+              <option value="test">Test</option>
+              <option value="amaliy">Amaliy</option>
+            </select>
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="exam-status" required>
+              <option value="rejalashtirilgan" selected>Rejalashtirilgan</option>
+              <option value="yakunlangan">Yakunlangan</option>
+            </select>
+          </label>
+          <label>
+            <span>Xona (ixtiyoriy)</span>
+            <input name="room" maxlength="40" placeholder="301" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="2 soat, kalkulyator mumkin emas" />
+          </label>
+          <button class="btn primary" type="submit">Imtihon qo‘shish</button>
+        </form>
+
+        <p id="teacher-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>IMTIHON · Maktab Xabarnoma oilasiga mos imtihon jadvali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
