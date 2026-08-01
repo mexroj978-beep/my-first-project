@@ -1,0 +1,1 @@
+"""TADBIR — maktab tadbirlari ilovasi."""
