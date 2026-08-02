@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UCHRASHUV — Ota-ona uchrashuvlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">UCHRASHUV</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="teacher">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">UCHRASHUV</p>
+      <h1>Sana, vaqt, xona — bitta ochiq jadvalda.</h1>
+      <p class="lede">O‘qituvchi uchrashuvlarni joylaydi, ota-ona jadval kodi orqali qachon kelishni aniq biladi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Jadvalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="teacher">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona</h2>
+      <p class="sub">Jadval kodini kiriting — uchrashuvlar, sana, vaqt va xona chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Jadval kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AUCHR" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AUCHR</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-teacher" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, jadval yarating va uchrashuvlarni boshqaring.</p>
+
+      <div id="teacher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nilufar Qodirova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="teacher-desk" hidden>
+        <div class="desk-head">
+          <p id="teacher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi jadval</h3>
+          <label>
+            <span>Jadval nomi</span>
+            <input name="name" required placeholder="7-A ota-ona uchrashuvlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Chorak / muddat (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jadval yaratish</button>
+        </form>
+
+        <form id="meeting-form" class="stack-form compact">
+          <h3>Yangi uchrashuv</h3>
+          <label>
+            <span>Jadval</span>
+            <select name="boardId" id="meeting-board" required></select>
+          </label>
+          <label>
+            <span>Uchrashuv nomi</span>
+            <input name="title" required minlength="2" maxlength="100" placeholder="Chorak yakuni" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="meeting-kind" required>
+              <option value="umumiy" selected>Umumiy yig‘ilish</option>
+              <option value="shaxsiy">Shaxsiy suhbat</option>
+              <option value="fan">Fan maslahati</option>
+              <option value="tarbiya">Tarbiya</option>
+              <option value="imtihon">Imtihon natijasi</option>
+            </select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="meetDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="meetTime" type="time" required />
+          </label>
+          <label>
+            <span>Davomiylik (daq)</span>
+            <input name="durationMins" type="number" min="5" max="180" value="20" required />
+          </label>
+          <label>
+            <span>Xona (ixtiyoriy)</span>
+            <input name="room" maxlength="80" placeholder="Kabinet 12" />
+          </label>
+          <label>
+            <span>O‘qituvchi (ixtiyoriy)</span>
+            <input name="teacherName" maxlength="80" placeholder="A. Karimov" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="meeting-status" required>
+              <option value="ochiq" selected>Ochiq</option>
+              <option value="band">Band</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="Barcha ota-onalar" />
+          </label>
+          <button class="btn primary" type="submit">Uchrashuv qo‘shish</button>
+        </form>
+
+        <p id="teacher-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>UCHRASHUV · Maktab Xabarnoma oilasiga mos ota-ona uchrashuvlari</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
