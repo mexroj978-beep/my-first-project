@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AVTOBUS — Maktab avtobuslari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">AVTOBUS</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="parent">Ota-ona</button>
+      <button type="button" class="nav-link" data-view="dispatcher">Dispetcher</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">AVTOBUS</p>
+      <h1>Bekat, vaqt, marshrut — bitta ochiq jadvalda.</h1>
+      <p class="lede">Dispetcher to‘xtashlarni joylaydi, ota-ona marshrut kodi orqali ertalab va kechki avtobusni ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="parent">Marshrutni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="dispatcher">Dispetcher paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-parent" hidden>
+      <h2>Ota-ona / o‘quvchi</h2>
+      <p class="sub">Marshrut kodini kiriting — bekatlar, vaqt va yo‘nalish chiqadi.</p>
+      <form id="parent-form" class="inline-form">
+        <label>
+          <span>Marshrut kodi</span>
+          <input name="code" id="route-code" maxlength="12" placeholder="7AAVTO" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AAVTO</button></p>
+      <div id="parent-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-dispatcher" hidden>
+      <h2>Dispetcher</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, marshrut yarating va bekatlarni boshqaring.</p>
+
+      <div id="dispatcher-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Jasur Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="dispatcher-desk" hidden>
+        <div class="desk-head">
+          <p id="dispatcher-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="route-form" class="stack-form compact">
+          <h3>Yangi marshrut</h3>
+          <label>
+            <span>Marshrut nomi</span>
+            <input name="name" required placeholder="12-son marshrut" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Avtobus raqami (ixtiyoriy)</span>
+            <input name="busNumber" maxlength="20" placeholder="01" />
+          </label>
+          <label>
+            <span>Smena</span>
+            <select name="shift" id="route-shift" required>
+              <option value="ertalab" selected>Ertalab</option>
+              <option value="kechki">Kechki</option>
+              <option value="maxsus">Maxsus</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">Marshrut yaratish</button>
+        </form>
+
+        <form id="stop-form" class="stack-form compact">
+          <h3>Yangi bekat</h3>
+          <label>
+            <span>Marshrut</span>
+            <select name="routeId" id="stop-route" required></select>
+          </label>
+          <label>
+            <span>Bekat nomi</span>
+            <input name="title" required minlength="2" maxlength="100" placeholder="Chilonzor-9 bekat" />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="arriveTime" type="time" required />
+          </label>
+          <label>
+            <span>Yo‘nalish</span>
+            <select name="direction" id="stop-direction" required>
+              <option value="borish" selected>Borish (uy → maktab)</option>
+              <option value="qaytish">Qaytish (maktab → uy)</option>
+            </select>
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="stop-status" required>
+              <option value="faol" selected>Faol</option>
+              <option value="toxtatilgan">To‘xtatilgan</option>
+            </select>
+          </label>
+          <label>
+            <span>Tartib</span>
+            <input name="order" type="number" min="1" max="99" value="1" required />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="Asosiy to‘xtash" />
+          </label>
+          <button class="btn primary" type="submit">Bekat qo‘shish</button>
+        </form>
+
+        <p id="dispatcher-msg" class="msg" hidden></p>
+        <div id="routes-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>AVTOBUS · Maktab Xabarnoma oilasiga mos avtobus jadvali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

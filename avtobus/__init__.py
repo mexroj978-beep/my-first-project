@@ -1,0 +1,1 @@
+"""AVTOBUS — maktab avtobus marshrutlari."""
