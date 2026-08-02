@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOLOV — Maktab to‘lovlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TOLOV</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Tekshirish</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TOLOV</p>
+      <h1>Kontrakt, ovqat, transport — bitta ro‘yxat.</h1>
+      <p class="lede">To‘lov muddati va holatini oila bilan birga kuzating.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">To‘lovlarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Tekshirish</h2>
+      <p class="sub">Idora kodini kiriting — to‘lovlar, turi va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Idora kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7ATLOV" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATLOV</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, idora yarating va to‘lovlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Rahimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi idora</h3>
+          <label>
+            <span>Idora nomi</span>
+            <input name="name" required placeholder="1-son maktab to‘lovlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Idora yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi to‘lov</h3>
+          <label>
+            <span>Idora</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Sentabr kontrakti" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="kontrakt" selected>Kontrakt</option>
+              <option value="ovqat">Ovqat</option>
+              <option value="transport">Transport</option>
+              <option value="forma">Forma</option>
+              <option value="dars">Qo‘shimcha dars</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>O‘quvchi / ota-ona</span>
+            <input name="applicant" required minlength="2" maxlength="120" placeholder="Aliyev Sardor" />
+          </label>
+          <label>
+            <span>Muddat</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Sinf (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="kutilmoqda" selected>Kutilmoqda</option>
+              <option value="qisman">Qisman</option>
+              <option value="tolangan">To‘langan</option>
+              <option value="muddati_otgan">Muddati o‘tgan</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Summa / izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="1 200 000 so‘m" />
+          </label>
+          <button class="btn primary" type="submit">To‘lov qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>TOLOV · Maktab Xabarnoma oilasiga mos to‘lov dasturi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
