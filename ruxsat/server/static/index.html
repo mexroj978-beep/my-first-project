@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RUXSAT — Maktab ruxsatnomalari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">RUXSAT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Tekshirish</button>
+      <button type="button" class="nav-link" data-view="staff">Xodim</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">RUXSAT</p>
+      <h1>Erta chiqish — ochiq ruxsatnomada.</h1>
+      <p class="lede">Xodim ruxsatnomani joylaydi, ota-ona idora kodi orqali holatni darhol ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Idorani ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Xodim paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Tekshirish</h2>
+      <p class="sub">Idora kodini kiriting — ruxsatnomalar, sana, vaqt va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Idora kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7ARXST" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ARXST</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Xodim</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, idora yarating va ruxsatnomalarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nodira Saidova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi idora</h3>
+          <label>
+            <span>Idora nomi</span>
+            <input name="name" required placeholder="1-son maktab ruxsatlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Chorak / muddat (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Idora yaratish</button>
+        </form>
+
+        <form id="permit-form" class="stack-form compact">
+          <h3>Yangi ruxsatnoma</h3>
+          <label>
+            <span>Idora</span>
+            <select name="officeId" id="permit-office" required></select>
+          </label>
+          <label>
+            <span>O‘quvchi</span>
+            <input name="studentName" required minlength="2" maxlength="80" placeholder="Aziza Karimova" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="leaveDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="leaveTime" type="time" />
+          </label>
+          <label>
+            <span>Sabab</span>
+            <select name="reason" id="permit-reason" required>
+              <option value="erta_chiqish" selected>Erta chiqish</option>
+              <option value="tibbiy">Tibbiy</option>
+              <option value="oilaviy">Oilaviy</option>
+              <option value="musobaqa">Musobaqa / tadbir</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="permit-status" required>
+              <option value="kutilmoqda" selected>Kutilmoqda</option>
+              <option value="tasdiqlangan">Tasdiqlangan</option>
+              <option value="rad_etilgan">Rad etilgan</option>
+              <option value="bajarildi">Bajarildi</option>
+            </select>
+          </label>
+          <label>
+            <span>Ota-ona telefoni (ixtiyoriy)</span>
+            <input name="parentPhone" maxlength="20" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="Stomatolog qabuliga" />
+          </label>
+          <button class="btn primary" type="submit">Ruxsatnoma qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>RUXSAT · Maktab Xabarnoma oilasiga mos ruxsatnoma dasturi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
