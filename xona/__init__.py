@@ -1,0 +1,1 @@
+"""XONA — maktab xonalari bandligi."""
