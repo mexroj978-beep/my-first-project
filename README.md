@@ -52,6 +52,12 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Qo‘shimcha dasturlar
+
+| Papka | Dastur |
+|-------|--------|
+| `xulq/` | XULQ — maktab xulq-atvor qaydlari (`python xulq/start.py` → :9600) |
+
 ## Fayllar
 
 | Fayl | Vazifa |
