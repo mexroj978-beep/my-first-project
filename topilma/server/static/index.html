@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOPILMA — Maktab topilmalar byurosi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TOPILMA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Qidirish</button>
+      <button type="button" class="nav-link" data-view="staff">Xodim</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TOPILMA</p>
+      <h1>Yo‘qolgan narsa — ochiq byuroda.</h1>
+      <p class="lede">Xodim topilgan buyumlarni joylaydi, o‘quvchi yoki ota-ona byuro kodi orqali tezkor tekshiradi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Byuroini ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Xodim paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Qidirish</h2>
+      <p class="sub">Byuro kodini kiriting — topilgan buyumlar, joy va sana chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Byuro kodi</span>
+          <input name="code" id="desk-code" maxlength="12" placeholder="7ATOPL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATOPL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Xodim</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, byuro yarating va topilmalarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Rahimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-desk" hidden>
+        <div class="desk-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="desk-form" class="stack-form compact">
+          <h3>Yangi byuro</h3>
+          <label>
+            <span>Byuro nomi</span>
+            <input name="name" required placeholder="1-son maktab topilmalar" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Chorak / muddat (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Byuro yaratish</button>
+        </form>
+
+        <form id="item-form" class="stack-form compact">
+          <h3>Yangi buyum</h3>
+          <label>
+            <span>Byuro</span>
+            <select name="deskId" id="item-desk" required></select>
+          </label>
+          <label>
+            <span>Buyum nomi</span>
+            <input name="title" required minlength="2" maxlength="100" placeholder="Qora kurtka" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="item-kind" required>
+              <option value="kiyim" selected>Kiyim</option>
+              <option value="sumka">Sumka</option>
+              <option value="elektronika">Elektronika</option>
+              <option value="hujjat">Hujjat</option>
+              <option value="kalit">Kalit</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Topilgan sana</span>
+            <input name="foundDate" type="date" required />
+          </label>
+          <label>
+            <span>Joy (ixtiyoriy)</span>
+            <input name="place" maxlength="80" placeholder="2-qavat koridor" />
+          </label>
+          <label>
+            <span>Rang (ixtiyoriy)</span>
+            <input name="color" maxlength="40" placeholder="qora" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="item-status" required>
+              <option value="saqlanmoqda" selected>Saqlanmoqda</option>
+              <option value="egasiga_berildi">Egasiga berildi</option>
+              <option value="yopiq">Yopiq</option>
+            </select>
+          </label>
+          <label>
+            <span>Aloqa (ixtiyoriy)</span>
+            <input name="contact" maxlength="80" placeholder="Navbatchi xona" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="note" maxlength="300" placeholder="Ichida daftari bor" />
+          </label>
+          <button class="btn primary" type="submit">Buyum qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="desks-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>TOPILMA · Maktab Xabarnoma oilasiga mos topilmalar byurosi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
