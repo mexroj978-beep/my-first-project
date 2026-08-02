@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XULQ — Maktab xulq-atvor qaydlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">XULQ</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Tekshirish</button>
+      <button type="button" class="nav-link" data-view="staff">Xodim</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">XULQ</p>
+      <h1>Xulq qaydi — ochiq jurnalda.</h1>
+      <p class="lede">Xodim maqtov yoki ogohlantirishni yozadi, ota-ona idora kodi orqali darhol ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Idorani ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Xodim paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Tekshirish</h2>
+      <p class="sub">Idora kodini kiriting — xulq qaydlari, turi va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Idora kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AXULQ" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AXULQ</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Xodim</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, idora yarating va xulq qaydlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi idora</h3>
+          <label>
+            <span>Idora nomi</span>
+            <input name="name" required placeholder="1-son maktab xulq jurnali" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Chorak / muddat (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Idora yaratish</button>
+        </form>
+
+        <form id="note-form" class="stack-form compact">
+          <h3>Yangi xulq qaydi</h3>
+          <label>
+            <span>Idora</span>
+            <select name="officeId" id="note-office" required></select>
+          </label>
+          <label>
+            <span>O‘quvchi</span>
+            <input name="studentName" required minlength="2" maxlength="80" placeholder="Aziza Karimova" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="noteDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="noteTime" type="time" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="note-kind" required>
+              <option value="maqtov" selected>Maqtov</option>
+              <option value="yordam">Yordam</option>
+              <option value="faollik">Faollik</option>
+              <option value="ogohlantirish">Ogohlantirish</option>
+              <option value="intizom">Intizom</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="note-status" required>
+              <option value="yangi" selected>Yangi</option>
+              <option value="ota_xabardor">Ota-ona xabardor</option>
+              <option value="korib_chiqildi">Ko‘rib chiqildi</option>
+              <option value="yopildi">Yopildi</option>
+            </select>
+          </label>
+          <label>
+            <span>Fan (ixtiyoriy)</span>
+            <input name="subject" maxlength="40" placeholder="Matematika" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Darsda faol ishtirok etdi" />
+          </label>
+          <button class="btn primary" type="submit">Qayd qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>XULQ · Maktab Xabarnoma oilasiga mos xulq-atvor dasturi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
