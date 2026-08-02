@@ -52,6 +52,12 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Qo‘shimcha dasturlar
+
+| Papka | Dastur |
+|-------|--------|
+| `ruxsat/` | RUXSAT — maktab ruxsatnomalari (`python ruxsat/start.py` → :9500) |
+
 ## Fayllar
 
 | Fayl | Vazifa |
