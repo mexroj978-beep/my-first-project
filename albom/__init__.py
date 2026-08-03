@@ -1,0 +1,1 @@
+"""ALBOM — maktab foto albomi."""
