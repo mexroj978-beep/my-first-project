@@ -1,0 +1,1 @@
+"""MUSIQA — maktab musiqasi."""
