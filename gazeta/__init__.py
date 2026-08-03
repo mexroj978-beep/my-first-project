@@ -1,0 +1,1 @@
+"""GAZETA — maktab gazetasi."""
