@@ -1,0 +1,1 @@
+"""TEATR server package."""

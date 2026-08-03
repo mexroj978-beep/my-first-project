@@ -1,0 +1,1 @@
+"""TEATR — maktab teatri."""
