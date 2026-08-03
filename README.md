@@ -52,6 +52,12 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Qo‘shimcha dasturlar
+
+| Dastur | Vazifa | Ishga tushirish |
+|--------|--------|-----------------|
+| FORMA | Maktab formasi buyurtmalari | `python forma/start.py` → http://localhost:11800 |
+
 ## Fayllar
 
 | Fayl | Vazifa |
@@ -61,3 +67,4 @@ Batafsil: **deploy/PRODUCTION.md**
 | scripts/seed.py | Namuna ma'lumotlar |
 | scripts/backup_db.py | DB zaxira nusxasi |
 | deploy/PRODUCTION.md | HTTPS, PostgreSQL, nginx |
+| forma/ | FORMA — maktab formasi buyurtmalari |
