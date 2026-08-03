@@ -1,0 +1,1 @@
+"""SOROV — maktab so‘rovnomalari."""
