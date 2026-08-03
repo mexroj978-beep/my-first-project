@@ -52,6 +52,13 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Qo‘shimcha dasturlar
+
+| Papka | Dastur |
+|-------|--------|
+| `yangi/` | YAGI — qon donorlari mobil ilova |
+| `nazorat/` | NAZORAT — maktab nazorat ishlari (`python nazorat/start.py` → :11600) |
+
 ## Fayllar
 
 | Fayl | Vazifa |
