@@ -1,0 +1,1 @@
+"""OMBOR — maktab ombori buyurtmalari."""
