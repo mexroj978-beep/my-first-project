@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KUTUBXONA — Maktab kutubxonasi katalogi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">KUTUBXONA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Katalog</button>
+      <button type="button" class="nav-link" data-view="staff">Kutubxonachi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">KUTUBXONA</p>
+      <h1>Darslikdan jurnaligacha — maktab fondi bir joyda.</h1>
+      <p class="lede">Kutubxonachi kitoblarni yuritadi; o‘quvchi va ota-ona kutubxona kodi orqali tur va berish holatini ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Katalog</button>
+        <button type="button" class="btn ghost" data-view="staff">Kutubxonachi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Katalog</h2>
+      <p class="sub">Kutubxona kodini kiriting — kitoblar, tur va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Kutubxona kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AKUTB" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AKUTB</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Kutubxonachi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, kutubxona yarating va fondni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Zulfiya Matyoqubova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi kutubxona</h3>
+          <label>
+            <span>Kutubxona nomi</span>
+            <input name="name" required placeholder="1-son maktab kutubxonasi" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Kutubxona yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi yozuv</h3>
+          <label>
+            <span>Kutubxona</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Kitob nomi</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Algebra 9-sinf" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="darslik" selected>Darslik</option>
+              <option value="badiiy">Badiiy</option>
+              <option value="ilmiy">Ilmiy</option>
+              <option value="lugat">Lug‘at</option>
+              <option value="jurnal">Jurnal</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>O‘quvchi / belgi</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Aziza Karimova" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Javon / sinf (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="D-12" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="mavjud" selected>Mavjud</option>
+              <option value="bron">Bron</option>
+              <option value="berilgan">Berilgan</option>
+              <option value="kechikkan">Kechikkan</option>
+              <option value="qaytarilgan">Qaytarilgan</option>
+              <option value="tamir">Ta’mir</option>
+              <option value="yoqolgan">Yo‘qolgan</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Muallif · javon" />
+          </label>
+          <button class="btn primary" type="submit">Yozuv qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>KUTUBXONA · Maktab Xabarnoma oilasiga mos kutubxona katalogi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
