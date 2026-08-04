@@ -1,0 +1,44 @@
+# ADABIYOT — Maktab adabiyoti
+
+Mas’ul **she’r, hikoya, insho, kitobxonlik va dars** tadbirlarini yuritadi; idora kodi orqali jadval va holatni ochiq ko‘rish mumkin.
+
+Maktab Xabarnoma oilasiga mos oddiy adabiyot dasturi: sana, tur va ish holati.
+
+## Imkoniyatlar
+
+- Mas’ul ro‘yxatdan o‘tishi (demo token)
+- Idora yaratish (ulashiladigan kod)
+- Tadbir qo‘shish / o‘chirish
+- Holatni almashtirish: **reja** ↔ **tayyorlov** ↔ **elon** ↔ **ish** ↔ **yakun** ↔ **arxiv** ↔ **bekor**
+- Tur: **sher**, **hikoya**, **insho**, **kitobxon**, **dars**, **boshqa**
+- Ochiq sahifa: idora kodi bo‘yicha adabiyot tadbirlari
+- Demo idora: `7AADAB`
+
+## Ishga tushirish
+
+```bash
+python adabiyot/start.py
+```
+
+Brauzer: **http://localhost:13900**
+
+## Testlar
+
+```bash
+python -m pytest adabiyot/server/tests -q
+```
+
+## Tuzilishi
+
+| Fayl / papka | Vazifa |
+|--------------|--------|
+| `server/main.py` | FastAPI API |
+| `server/store.py` | In-memory ma’lumotlar |
+| `server/static/` | Web UI |
+| `start.py` | Serverni ishga tushirish |
+
+## Keyingi qadamlar
+
+- Telegram orqali adabiy kecha e’lonlari
+- O‘quvchi asarlari galereyasi
+- PostgreSQL / doimiy saqlash
