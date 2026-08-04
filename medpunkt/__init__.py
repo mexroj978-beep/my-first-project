@@ -1,0 +1,1 @@
+"""MEDPUNKT — maktab tibbiy punkti."""
