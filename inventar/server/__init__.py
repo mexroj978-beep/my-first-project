@@ -1,0 +1,1 @@
+"""INVENTAR server paketi."""
