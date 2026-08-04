@@ -1,0 +1,1 @@
+"""LABORATORIYA tests."""
