@@ -1,0 +1,1 @@
+"""MENTOR — maktab mentorlik dasturi."""
