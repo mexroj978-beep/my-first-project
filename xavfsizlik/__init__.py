@@ -1,0 +1,1 @@
+"""XAVFSIZLIK — maktab xavfsizlik punkti."""
