@@ -1,0 +1,1 @@
+"""ADABIYOT — maktab adabiyoti."""
