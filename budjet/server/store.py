@@ -376,7 +376,7 @@ class Store:
                 existing["boardId"] == board_id
                 and existing["number"].lower() == clean_number.lower()
             ):
-                raise ValueError("Shu satır raqami allaqachon bor")
+                raise ValueError("Shu satr raqami allaqachon bor")
 
         eid = str(uuid.uuid4())
         now = _now().isoformat()
