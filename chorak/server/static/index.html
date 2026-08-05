@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHORAK — Chorak hisobotlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">CHORAK</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Hisobotlar</button>
+      <button type="button" class="nav-link" data-view="staff">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">CHORAK</p>
+      <h1>Chorak yakuni — bir joyda, aniq.</h1>
+      <p class="lede">Fan, umumiy va tavsiya hisobotlarini yozing; kod orqali ochiq ko‘ring va ota-onalarga tarqating.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Hisobotni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Hisobotlar</h2>
+      <p class="sub">Hisobot kodini kiriting — fan, holat va tavsiyalar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Hisobot kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7ACHRK" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ACHRK</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, chorak hisobotini yarating va qatorlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nilufar Yusupova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi chorak hisoboti</h3>
+          <label>
+            <span>Hisobot nomi</span>
+            <input name="name" required placeholder="7-A II chorak hisoboti" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Chorak / yil (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026 · II chorak" />
+          </label>
+          <button class="btn primary" type="submit">Hisobot yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi hisobot qatori</h3>
+          <label>
+            <span>Hisobot</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Matematika — o‘rtacha 4.2" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="fan" selected>Fan hisoboti</option>
+              <option value="umumiy">Umumiy hisobot</option>
+              <option value="fanlararo">Fanlararo</option>
+              <option value="otaona">Ota-ona uchrashuvi</option>
+              <option value="tavsiya">Tavsiya</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Mas’ul</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Sinf rahbari · N. Yusupova" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Sinf (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="qoralama" selected>Qoralama</option>
+              <option value="tayyor">Tayyor</option>
+              <option value="tasdiq">Tasdiqlangan</option>
+              <option value="tarqatildi">Tarqatildi</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="O‘rtacha baho · davomat · tavsiya" />
+          </label>
+          <button class="btn primary" type="submit">Qator qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>CHORAK · Maktab Xabarnoma oilasiga mos chorak hisobotlari</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
