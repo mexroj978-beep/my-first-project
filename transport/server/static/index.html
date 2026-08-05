@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRANSPORT — Maktab transporti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Karla:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="lane-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TRANSPORT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Safarlar</button>
+      <button type="button" class="nav-link" data-view="staff">Dispetcher</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TRANSPORT</p>
+      <h1>Marshrut, olib ketish, ekskursiya — bitta park.</h1>
+      <p class="lede">Dispetcher safarlarni qayd etadi; park kodi orqali yo‘lda, yetkazildi yoki kechikish holati ko‘rinadi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Safarlarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Dispetcher paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Safarlar</h2>
+      <p class="sub">Transport park kodini kiriting — tur, avtobus va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Park kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7ATRSP" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATRSP</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Dispetcher</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, park yarating va safarlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Jasur Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi transport parki</h3>
+          <label>
+            <span>Park nomi</span>
+            <input name="name" required placeholder="1-son maktab transporti" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Park yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi safar</h3>
+          <label>
+            <span>Park</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Safar nomi</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="A marshrut · ertalab" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="marshrut" selected>Kundalik marshrut</option>
+              <option value="olib_ketish">Olib ketish</option>
+              <option value="qaytarish">Uyga qaytarish</option>
+              <option value="ekskursiya">Ekskursiya</option>
+              <option value="sport">Sport tashish</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Haydovchi / mas’ul</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Haydovchi · O. Tursunov" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Transport (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="Avtobus 12" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="reja" selected>Reja</option>
+              <option value="tayyor">Tayyor</option>
+              <option value="yolda">Yo‘lda</option>
+              <option value="yetkazildi">Yetkazildi</option>
+              <option value="kechikish">Kechikish</option>
+              <option value="yakun">Yakun</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Yo‘nalish · o‘quvchilar soni" />
+          </label>
+          <button class="btn primary" type="submit">Safar qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>TRANSPORT · Maktab Xabarnoma oilasiga mos transport parki</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
