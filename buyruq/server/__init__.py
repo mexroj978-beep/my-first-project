@@ -1,0 +1,1 @@
+"""BUYRUQ server package."""
