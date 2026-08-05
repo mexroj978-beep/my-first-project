@@ -1,0 +1,1 @@
+"""PARKING — maktab avtoturargoh joylari."""
