@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OTAONA — Ota-ona portali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="lane-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">OTAONA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Xabarlar</button>
+      <button type="button" class="nav-link" data-view="staff">Sinf rahbari</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">OTAONA</p>
+      <h1>Ota-ona va maktab — bitta portal.</h1>
+      <p class="lede">Sinf rahbari xabar, murojaat va uchrashuvlarni qayd etadi; portal kodi orqali ota-onalar holatni kuzatadi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Xabarlarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Sinf rahbari paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Xabarlar</h2>
+      <p class="sub">Portal kodini kiriting — tur, sinf va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Portal kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AOTAO" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AOTAO</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Sinf rahbari</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, portal yarating va yozuvlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+998901234567" />
+          </label>
+          <button class="btn primary" type="submit">Kirish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="staff-bar">
+          <p id="staff-hello" class="hello"></p>
+          <button type="button" class="btn ghost" id="logout">Chiqish</button>
+        </div>
+        <p id="staff-msg" class="msg" hidden></p>
+
+        <form id="office-form" class="stack-form">
+          <h3>Portal yaratish</h3>
+          <label>
+            <span>Portal nomi</span>
+            <input name="name" required minlength="2" placeholder="7-A ota-ona portali" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required minlength="2" placeholder="1-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form" hidden>
+          <h3>Yangi yozuv</h3>
+          <label>
+            <span>Portal</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Ota-ona yig‘ilishi" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind">
+              <option value="xabar">Maktab xabari</option>
+              <option value="murojaat">Ota-ona murojaati</option>
+              <option value="uchrashuv">Uchrashuv</option>
+              <option value="ruxsat">Ruxsat so‘rovi</option>
+              <option value="tolov">To‘lov eslatmasi</option>
+              <option value="baho">Baho / natija</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Muallif / mas’ul</span>
+            <input name="applicant" required maxlength="120" placeholder="Sinf rahbari" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Sana</span>
+              <input name="requestDate" type="date" required />
+            </label>
+            <label>
+              <span>Vaqt</span>
+              <input name="requestTime" type="time" required />
+            </label>
+          </div>
+          <label>
+            <span>Sinf / joy</span>
+            <input name="className" maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status">
+              <option value="yangi">Yangi</option>
+              <option value="elon">E’lon</option>
+              <option value="korildi">Ko‘rildi</option>
+              <option value="jarayonda">Jarayonda</option>
+              <option value="javob">Javob berildi</option>
+              <option value="yopildi">Yopildi</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="detail" maxlength="300" rows="3" placeholder="Qisqa izoh"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="offices-list" class="offices"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
