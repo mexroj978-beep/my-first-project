@@ -1,0 +1,1 @@
+"""DIAGNOSTIKA — pedagogik diagnostika dasturi."""

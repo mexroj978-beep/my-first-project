@@ -1,0 +1,1 @@
+"""DIAGNOSTIKA server package."""
