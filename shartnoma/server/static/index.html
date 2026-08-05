@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SHARTNOMA — Maktab shartnomalari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="seal-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">SHARTNOMA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Jurnallar</button>
+      <button type="button" class="nav-link" data-view="staff">Yurist</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">SHARTNOMA</p>
+      <h1>Imzo, muddat, tomon — bitta jurnalda.</h1>
+      <p class="lede">Mehnat, ota-ona va xizmat shartnomalarini yozing; kod orqali ochiq kuzating.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Jurnalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Yurist paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Jurnallar</h2>
+      <p class="sub">Jurnal kodini kiriting — shartnomalar va holatlar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Jurnal kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7ASHRT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ASHRT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Yurist</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, jurnal yarating va shartnomalarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Zarina Qodirova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi jurnal</h3>
+          <label>
+            <span>Jurnal nomi</span>
+            <input name="name" required placeholder="1-son maktab shartnomalari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jurnal yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi shartnoma</h3>
+          <label>
+            <span>Jurnal</span>
+            <select name="boardId" id="entry-board" required></select>
+          </label>
+          <label>
+            <span>Shartnoma raqami</span>
+            <input name="number" required maxlength="40" placeholder="M-21/26" />
+          </label>
+          <label>
+            <span>Tomon</span>
+            <input name="party" required minlength="2" maxlength="120" placeholder="N. Yusupova" />
+          </label>
+          <label>
+            <span>Rol / lavozim (ixtiyoriy)</span>
+            <input name="role" maxlength="80" placeholder="Sinf rahbari" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="mehnat" selected>Mehnat</option>
+              <option value="otaona">Ota-ona</option>
+              <option value="oquv">O‘quv</option>
+              <option value="ijara">Ijara</option>
+              <option value="xizmat">Xizmat</option>
+              <option value="hamkorlik">Hamkorlik</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Imzo sanasi</span>
+            <input name="signedDate" type="date" required />
+          </label>
+          <label>
+            <span>Tugash sanasi (ixtiyoriy)</span>
+            <input name="endDate" type="date" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="loyiha" selected>Loyiha</option>
+              <option value="kelishuv">Kelishuvda</option>
+              <option value="imzolandi">Imzolandi</option>
+              <option value="amalda">Amalda</option>
+              <option value="tugagan">Tugagan</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Summa (ixtiyoriy)</span>
+            <input name="amount" maxlength="80" placeholder="4 200 000 so‘m/oy" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Qisqa mazmun" />
+          </label>
+          <button class="btn primary" type="submit">Shartnoma qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>SHARTNOMA · Maktab Xabarnoma oilasiga mos shartnoma jurnali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
