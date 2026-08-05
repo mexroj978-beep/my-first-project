@@ -1,0 +1,1 @@
+"""BUYRUQ — maktab kadrlar buyruqlari."""
