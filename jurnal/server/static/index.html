@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JURNAL — Elektron sinf jurnali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">JURNAL</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Qaydlar</button>
+      <button type="button" class="nav-link" data-view="staff">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">JURNAL</p>
+      <h1>Sinf jurnali — qog‘ozdan ekranga.</h1>
+      <p class="lede">Mavzu, nazorat, amaliy va uy vazifasi qaydlarini yozing; jurnal kodi orqali ochiq ko‘ring.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Jurnalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Qaydlar</h2>
+      <p class="sub">Jurnal kodini kiriting — mavzu, sinf va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Jurnal kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AJRNL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AJRNL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, sinf jurnalini yarating va dars qaydlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Sevara Abdullayeva" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi sinf jurnali</h3>
+          <label>
+            <span>Jurnal nomi</span>
+            <input name="name" required placeholder="7-A sinf jurnali" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jurnal yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi dars qaydi</h3>
+          <label>
+            <span>Jurnal</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Kvadrat tenglamalar" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="mavzu" selected>Mavzu darsi</option>
+              <option value="nazorat">Nazorat ishi</option>
+              <option value="amaliy">Amaliy mashg‘ulot</option>
+              <option value="lab">Laboratoriya</option>
+              <option value="uyvazifa">Uy vazifasi</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>O‘qituvchi</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="O‘qituvchi · S. Abdullayeva" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Sinf (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="7-A" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="yozildi" selected>Yozildi</option>
+              <option value="tasdiq">Tasdiqlangan</option>
+              <option value="tuzatildi">Tuzatildi</option>
+              <option value="yopiq">Yopiq</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Dars raqami · davomat · uy vazifa" />
+          </label>
+          <button class="btn primary" type="submit">Qayd qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>JURNAL · Maktab Xabarnoma oilasiga mos elektron sinf jurnali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
