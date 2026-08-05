@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HUJJAT — Hujjat aylanishi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">HUJJAT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Daftarlar</button>
+      <button type="button" class="nav-link" data-view="staff">Kotib</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">HUJJAT</p>
+      <h1>Buyruq, ariza, xat — bir aylanishda.</h1>
+      <p class="lede">Maktab idorasi hujjatlarini yozing, holatini kuzating va kod orqali ochiq ko‘ring.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Daftarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Kotib paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Daftarlar</h2>
+      <p class="sub">Hujjat kodini kiriting — buyruq, ariza va bayonnomalar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Hujjat kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AHUJT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AHUJT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Kotib</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, hujjat daftarini yarating va yozuvlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Malika Ergasheva" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi hujjat daftari</h3>
+          <label>
+            <span>Daftar nomi</span>
+            <input name="name" required placeholder="1-son maktab idora" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>Davr (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026 · avgust" />
+          </label>
+          <button class="btn primary" type="submit">Daftar yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi hujjat</h3>
+          <label>
+            <span>Daftar</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="O‘quv yili boshlanishi — №45" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="buyruq" selected>Buyruq</option>
+              <option value="ariza">Ariza</option>
+              <option value="xat">Xat / maktub</option>
+              <option value="bayonnoma">Bayonnoma</option>
+              <option value="bildirgi">Bildirgi</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Mas’ul</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Direktor · B. Toshmatov" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Sinf / doira (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="7-A yoki umumiy" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="qoralama" selected>Qoralama</option>
+              <option value="yuborildi">Yuborildi</option>
+              <option value="korildi">Ko‘rib chiqildi</option>
+              <option value="imzolandi">Imzolandi</option>
+              <option value="arxiv">Arxiv</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Qisqa mazmun · imzo · muddat" />
+          </label>
+          <button class="btn primary" type="submit">Hujjat qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>HUJJAT · Maktab Xabarnoma oilasiga mos hujjat aylanishi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
