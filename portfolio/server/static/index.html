@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PORTFOLIO — O‘quvchi portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="plan-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">PORTFOLIO</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Jurnallar</button>
+      <button type="button" class="nav-link" data-view="staff">Mentor</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">PORTFOLIO</p>
+      <h1>Loyiha, sertifikat, yutuq — bitta o‘quvchi portfoliosida.</h1>
+      <p class="lede">Ishlarni yig‘ing, holatini kuzating; kod orqali ochiq ko‘ring.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Jurnalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mentor paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Jurnallar</h2>
+      <p class="sub">Jurnal kodini kiriting — portfolio yozuvlari va holatlar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Jurnal kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7APORT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7APORT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mentor</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, jurnal yarating va portfolio yozuvlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Malika Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi jurnal</h3>
+          <label>
+            <span>Jurnal nomi</span>
+            <input name="name" required placeholder="1-son maktab portfolio jurnal" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jurnal yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Portfolio qo‘shish</h3>
+          <label>
+            <span>Jurnal</span>
+            <select name="boardId" id="entry-board" required></select>
+          </label>
+          <label>
+            <span>Portfolio raqami</span>
+            <input name="number" required maxlength="40" placeholder="P-07/26" />
+          </label>
+          <label>
+            <span>Ish nomi</span>
+            <input name="title" required maxlength="120" placeholder="Fan loyihasi: quyosh paneli" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="loyiha" selected>Loyiha</option>
+              <option value="sertifikat">Sertifikat</option>
+              <option value="ijod">Ijodiy ish</option>
+              <option value="tadqiqot">Tadqiqot</option>
+              <option value="sport">Sport</option>
+              <option value="ijtimoiy">Ijtimoiy</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Yo‘nalish</span>
+            <select name="level" id="entry-level" required>
+              <option value="fan" selected>Fan</option>
+              <option value="sanat">San’at</option>
+              <option value="texnika">Texnika</option>
+              <option value="sport">Sport</option>
+              <option value="til">Til</option>
+              <option value="liderlik">Liderlik</option>
+              <option value="umumiy">Umumiy</option>
+            </select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="dueDate" type="date" required />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="qoralama" selected>Qoralama</option>
+              <option value="yigish">Yig‘ilmoqda</option>
+              <option value="tahrir">Tahrirda</option>
+              <option value="tasdiq">Tasdiqlangan</option>
+              <option value="nashr">Nashr etilgan</option>
+              <option value="arxiv">Arxiv</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>O‘quvchi / sinf</span>
+            <input name="scope" required maxlength="80" placeholder="7-A · A. Karimov" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Qisqa eslatma" />
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>PORTFOLIO · o‘quvchi portfolio jurnali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
