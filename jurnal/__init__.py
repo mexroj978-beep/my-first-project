@@ -1,0 +1,1 @@
+"""JURNAL — elektron sinf jurnali."""
