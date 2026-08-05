@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QABUL — Maktab qabulxonasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="lane-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">QABUL</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Navbat</button>
+      <button type="button" class="nav-link" data-view="staff">Operator</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">QABUL</p>
+      <h1>Qabulxona navbati — kim kutayotgani aniq.</h1>
+      <p class="lede">Operator murojaatlarni qayd etadi; maktab kodi orqali ota-ona va mehmonlar holatini ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Navbatni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Operator paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Navbat</h2>
+      <p class="sub">Qabul punkti kodini kiriting — murojaat turi, kabinet va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Punkt kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AQABL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AQABL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Qabul operatori</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, punkt yarating va murojaatlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Malika Yusupova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi qabul punkti</h3>
+          <label>
+            <span>Punkt nomi</span>
+            <input name="name" required placeholder="1-son maktab qabulxonasi" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Punkt yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi murojaat</h3>
+          <label>
+            <span>Punkt</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Murojaat nomi</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Ota-ona · direktor bilan suhbat" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="ota_ona" selected>Ota-ona</option>
+              <option value="mehmon">Mehmon</option>
+              <option value="hujjat">Hujjat</option>
+              <option value="yetkazuvchi">Yetkazuvchi</option>
+              <option value="inspeksiya">Inspeksiya</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Murojaatchi</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Karimova Nilufar" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Kabinet (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="Kabinet 1" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="kutilmoqda" selected>Kutilmoqda</option>
+              <option value="chaqirilgan">Chaqirilgan</option>
+              <option value="qabulda">Qabulda</option>
+              <option value="tugadi">Tugadi</option>
+              <option value="kechikdi">Kechikdi</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Mavzu · izoh" />
+          </label>
+          <button class="btn primary" type="submit">Murojaat qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>QABUL · Maktab Xabarnoma oilasiga mos qabulxona</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
