@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JADVAL — Maktab dars jadvali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">JADVAL</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Darslar</button>
+      <button type="button" class="nav-link" data-view="staff">Zavuch</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">JADVAL</p>
+      <h1>Dars, sinov, almashtirish — bitta jadval.</h1>
+      <p class="lede">Zavuch slotlarni qayd etadi; jadval kodi orqali sana, xona va holat ko‘rinadi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Jadvalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Zavuch paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Darslar</h2>
+      <p class="sub">Jadval kodini kiriting — fan, xona va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Jadval kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7AJDVL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AJDVL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Zavuch</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, jadval yarating va darslarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nilufar Yusupova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi dars jadvali</h3>
+          <label>
+            <span>Jadval nomi</span>
+            <input name="name" required placeholder="1-son maktab dars jadvali" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jadval yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi dars</h3>
+          <label>
+            <span>Jadval</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>Dars / fan</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Matematika · 5-A" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="dars" selected>Oddiy dars</option>
+              <option value="sinov">Sinov / nazorat</option>
+              <option value="amaliy">Amaliy mashg‘ulot</option>
+              <option value="almashtirish">Almashtirish</option>
+              <option value="qoshimcha">Qo‘shimcha dars</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>O‘qituvchi</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="O‘qituvchi · A. Karimova" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Xona (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="301-xona" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="reja" selected>Reja</option>
+              <option value="tasdiq">Tasdiqlangan</option>
+              <option value="otkazilmoqda">O‘tkazilmoqda</option>
+              <option value="otkazildi">O‘tkazildi</option>
+              <option value="ozgartirildi">O‘zgartirildi</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Dars raqami · mavzu" />
+          </label>
+          <button class="btn primary" type="submit">Dars qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>JADVAL · Maktab Xabarnoma oilasiga mos dars jadvali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

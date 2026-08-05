@@ -1,0 +1,1 @@
+"""JADVAL — maktab dars jadvali."""
