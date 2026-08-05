@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TALIM — Maktab ta’lim reja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="plan-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TALIM</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Jurnallar</button>
+      <button type="button" class="nav-link" data-view="staff">Metodist</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TALIM</p>
+      <h1>Fan, soat, muddat — bitta reja daftarida.</h1>
+      <p class="lede">Maktab ta’lim reja bandlarini yozing; kod orqali ochiq kuzating.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Jurnalni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Metodist paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Jurnallar</h2>
+      <p class="sub">Jurnal kodini kiriting — ta’lim reja bandlari va holatlar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Jurnal kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7ATALM" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATALM</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Metodist</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, jurnal yarating va reja bandlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nodira Yusupova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi jurnal</h3>
+          <label>
+            <span>Jurnal nomi</span>
+            <input name="name" required placeholder="1-son maktab ta’lim reja" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Jurnal yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi reja bandi</h3>
+          <label>
+            <span>Jurnal</span>
+            <select name="boardId" id="entry-board" required></select>
+          </label>
+          <label>
+            <span>Band raqami</span>
+            <input name="number" required maxlength="40" placeholder="T-21/26" />
+          </label>
+          <label>
+            <span>Mavzu / modul</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Matematika: algebra asoslari" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="asosiy" selected>Asosiy fan</option>
+              <option value="chuqur">Chuqurlashtirilgan</option>
+              <option value="tanlov">Tanlov fan</option>
+              <option value="togarak">To‘garak</option>
+              <option value="tarbiya">Tarbiyaviy</option>
+              <option value="amaliyot">Amaliyot</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Bosqich</span>
+            <select name="level" id="entry-level" required>
+              <option value="boshlangich">Boshlang‘ich</option>
+              <option value="orta" selected>O‘rta</option>
+              <option value="yuqori">Yuqori</option>
+              <option value="aralash">Aralash</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Muddat</span>
+            <input name="dueDate" type="date" required />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="loyiha" selected>Loyiha</option>
+              <option value="tasdiq">Tasdiqlangan</option>
+              <option value="ijro">Ijroda</option>
+              <option value="yakun">Yakunlangan</option>
+              <option value="kechikkan">Kechikkan</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Soat</span>
+            <input name="hours" required maxlength="80" placeholder="68 soat" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Qisqa izoh" />
+          </label>
+          <button class="btn primary" type="submit">Band qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>TALIM · Maktab Xabarnoma oilasiga mos ta’lim reja jurnali</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
