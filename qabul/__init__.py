@@ -1,0 +1,1 @@
+"""QABUL — maktab qabulxonasi navbati."""
