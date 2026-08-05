@@ -1,0 +1,1 @@
+"""MONITORING — maktab tizimlari monitoringi."""
