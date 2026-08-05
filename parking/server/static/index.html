@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PARKING — Maktab avtoturargoh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="lane-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">PARKING</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Joylar</button>
+      <button type="button" class="nav-link" data-view="staff">Operator</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">PARKING</p>
+      <h1>Joy so‘rovi — aniq raqam, aniq holat.</h1>
+      <p class="lede">Navbatchi operator ota-ona, xodim va mehmonlar uchun joy ajratadi; maktab kodi orqali kim turganini ko‘rasiz.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Joylarni ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Operator paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Joylar</h2>
+      <p class="sub">Parking punkti kodini kiriting — joy turi, raqam va holat chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Punkt kodi</span>
+          <input name="code" id="office-code" maxlength="12" placeholder="7APARK" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7APARK</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Parking operatori</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, punkt yarating va joy so‘rovlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilshod Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-office" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="office-form" class="stack-form compact">
+          <h3>Yangi parking punkti</h3>
+          <label>
+            <span>Punkt nomi</span>
+            <input name="name" required placeholder="1-son maktab parking" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Punkt yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yangi joy so‘rovi</h3>
+          <label>
+            <span>Punkt</span>
+            <select name="officeId" id="entry-office" required></select>
+          </label>
+          <label>
+            <span>So‘rov nomi</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Ota-ona · ertalab olib ketish" />
+          </label>
+          <label>
+            <span>Joy turi</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="ota_ona" selected>Ota-ona</option>
+              <option value="xodim">Xodim</option>
+              <option value="mehmon">Mehmon</option>
+              <option value="avtobus">Avtobus</option>
+              <option value="velosiped">Velosiped</option>
+              <option value="maxsus">Maxsus joy</option>
+            </select>
+          </label>
+          <label>
+            <span>Haydovchi / egasi</span>
+            <input name="applicant" required minlength="1" maxlength="120" placeholder="Karimova Nilufar" />
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="requestDate" type="date" required />
+          </label>
+          <label>
+            <span>Vaqt</span>
+            <input name="requestTime" type="time" required />
+          </label>
+          <label>
+            <span>Davlat raqami (ixtiyoriy)</span>
+            <input name="className" maxlength="20" placeholder="01 A 234 BC" />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="kutilmoqda" selected>Kutilmoqda</option>
+              <option value="joy_ajratildi">Joy ajratildi</option>
+              <option value="kirish_ruxsat">Kirish ruxsat</option>
+              <option value="turibdi">Turibdi</option>
+              <option value="chiqdi">Chiqdi</option>
+              <option value="bekor">Bekor</option>
+            </select>
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Joy A-12 · izoh" />
+          </label>
+          <button class="btn primary" type="submit">So‘rov qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="offices-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>PARKING · Maktab Xabarnoma oilasiga mos avtoturargoh</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
