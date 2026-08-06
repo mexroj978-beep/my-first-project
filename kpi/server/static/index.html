@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KPI — Maktab xizmat KPI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">KPI</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">KPI</p>
+      <h1>Xizmat maqsadlarini bir panelda kuzating.</h1>
+      <p class="lede">Maqsad, haqiqiy qiymat va bajarilish foizi. Yashil–sariq–qizil holat bilan qayerda chora kerakligini ko‘ring.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Panelni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>KPI paneli</h2>
+      <p class="sub">Kodni kiriting — ochiq ko‘rsatkichlarni ko‘ring yoki yangisini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AKPI" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AKPI</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-kpi-form" class="stack-form compact" hidden>
+        <h3>Yangi KPI</h3>
+        <label>
+          <span>Nomi</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Kunlik davomat" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Domen</span>
+            <select name="domain" id="public-domain"></select>
+          </label>
+          <label>
+            <span>Yo‘nalish</span>
+            <select name="direction" id="public-direction"></select>
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Maqsad</span>
+            <input name="target" type="number" step="any" min="0" required value="95" />
+          </label>
+          <label>
+            <span>Haqiqiy</span>
+            <input name="actual" type="number" step="any" min="0" required value="90" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Birlik</span>
+            <input name="unit" required maxlength="24" value="%" />
+          </label>
+          <label>
+            <span>Davr</span>
+            <input name="period" required minlength="2" maxlength="40" placeholder="Mart 2026" />
+          </label>
+        </div>
+        <label>
+          <span>Mas’ul</span>
+          <input name="ownerName" required minlength="2" maxlength="80" placeholder="Sinf rahbarlari" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Izoh</span>
+          <textarea name="note" required minlength="5" maxlength="800" rows="3" placeholder="Qisqa kontekst."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-kpi-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, KPI paneli yarating va ko‘rsatkichlarni yangilang.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Jasur Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi KPI paneli</h3>
+          <label>
+            <span>Panel nomi</span>
+            <input name="name" required placeholder="1-son maktab xizmat KPI" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Panel yaratish</button>
+        </form>
+
+        <form id="kpi-form" class="stack-form compact">
+          <h3>KPI qo‘shish</h3>
+          <label>
+            <span>Panel</span>
+            <select name="boardId" id="kpi-board" required></select>
+          </label>
+          <label>
+            <span>KPI raqami (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="K-07/26" />
+          </label>
+          <label>
+            <span>Nomi</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Obuna undiruvi" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Domen</span>
+              <select name="domain" id="staff-domain"></select>
+            </label>
+            <label>
+              <span>Yo‘nalish</span>
+              <select name="direction" id="staff-direction"></select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Maqsad</span>
+              <input name="target" type="number" step="any" min="0" required value="90" />
+            </label>
+            <label>
+              <span>Haqiqiy</span>
+              <input name="actual" type="number" step="any" min="0" required value="85" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Birlik</span>
+              <input name="unit" required maxlength="24" value="%" />
+            </label>
+            <label>
+              <span>Davr</span>
+              <input name="period" required minlength="2" maxlength="40" placeholder="1-chorak" />
+            </label>
+          </div>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="staff-status"></select>
+          </label>
+          <label>
+            <span>Mas’ul</span>
+            <input name="ownerName" required minlength="2" maxlength="80" placeholder="Hisobchi" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="note" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-boards" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>KPI</span>
+    <span>Maktab xizmat KPI paneli</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
