@@ -1,0 +1,1 @@
+"""METODBIR — maktab metodbirlashma paneli."""
