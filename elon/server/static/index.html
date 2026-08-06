@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ELON — Maktab e’lonlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="plan-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">ELON</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Taxtalar</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">ELON</p>
+      <h1>Maktab e’lonlarini joylang, pinlang va ochiq ko‘rsating.</h1>
+      <p class="lede">Umumiy, tadbir va favqulodda xabarlarni auditoriya bilan belgilang; kod orqali ochiq o‘qing.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Taxtani ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Taxtalar</h2>
+      <p class="sub">Taxta kodini kiriting — e’lonlar chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Taxta kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AELON" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AELON</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, taxta yarating va e’lonlarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nodira Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi taxta</h3>
+          <label>
+            <span>Taxta nomi</span>
+            <input name="name" required placeholder="1-son maktab e’lonlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Taxta yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>E’lon qo‘shish</h3>
+          <label>
+            <span>Taxta</span>
+            <select name="boardId" id="entry-board" required></select>
+          </label>
+          <label>
+            <span>E’lon raqami</span>
+            <input name="number" required maxlength="40" placeholder="E-07/26" />
+          </label>
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required maxlength="120" placeholder="Ota-ona yig‘ilishi" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="umumiy" selected>Umumiy</option>
+              <option value="darslar">Darslar</option>
+              <option value="tadbir">Tadbir</option>
+              <option value="sport">Sport</option>
+              <option value="otaona">Ota-ona</option>
+              <option value="favqulodda">Favqulodda</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Auditoriya</span>
+            <select name="level" id="entry-level" required>
+              <option value="hammaga" selected>Hammaga</option>
+              <option value="oquvchilar">O‘quvchilar</option>
+              <option value="otaona">Ota-ona</option>
+              <option value="oqituvchilar">O‘qituvchilar</option>
+              <option value="sinf">Sinf</option>
+              <option value="mamuriyat">Ma’muriyat</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Muddat</span>
+            <input name="dueDate" type="date" required />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="qoralama" selected>Qoralama</option>
+              <option value="elon_qilindi">E’lon qilindi</option>
+              <option value="pin">Pin</option>
+              <option value="yangilandi">Yangilandi</option>
+              <option value="muddati_otgan">Muddati o‘tgan</option>
+              <option value="bekor">Bekor</option>
+              <option value="arxiv">Arxiv</option>
+            </select>
+          </label>
+          <label>
+            <span>Kim uchun</span>
+            <input name="scope" required maxlength="80" placeholder="7–9 sinflar" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="Akt zal, soat 17:00" />
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ELON · maktab e’lonlari taxtasi</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
