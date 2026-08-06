@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MATERIAL — Dars materiallari banki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">MATERIAL</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Bank</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">MATERIAL</p>
+      <h1>Dars materiallarini bir bankda yig‘ing.</h1>
+      <p class="lede">Dars rejasi, taqdimot, varaqa va testlarni yuboring — ko‘rib chiqishdan nashrgacha.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Bankni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Material banki</h2>
+      <p class="sub">Kodni kiriting — materiallarni ko‘ring yoki yangi resurs yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Bank kodi</span>
+          <input name="code" id="bank-code" maxlength="12" placeholder="7AMTRL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AMTRL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi material</h3>
+        <label>
+          <span>Material nomi</span>
+          <input name="title" required minlength="3" maxlength="120" placeholder="Matematika 7 — kvadrat tenglamalar dars rejasi" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Material turi</span>
+            <select name="materialType" id="public-type"></select>
+          </label>
+          <label>
+            <span>Fan</span>
+            <input name="subject" required minlength="2" maxlength="60" placeholder="Matematika" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Sinf / daraja</span>
+            <input name="grade" required maxlength="40" placeholder="7-sinf" />
+          </label>
+          <label>
+            <span>Muallif</span>
+            <input name="author" required minlength="2" maxlength="80" placeholder="N. Rahimova" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Sahifa (0–500)</span>
+            <input name="pages" type="number" step="1" min="0" max="500" value="0" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+          </label>
+        </div>
+        <label>
+          <span>Tavsif</span>
+          <textarea name="note" required minlength="3" maxlength="800" rows="3" placeholder="Maqsad, mazmun va qo‘llash bo‘yicha izoh…"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, material banki yarating va resurslarni nashr qiling.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="bank-form" class="stack-form compact">
+          <h3>Yangi material banki</h3>
+          <label>
+            <span>Bank nomi</span>
+            <input name="name" required placeholder="1-son maktab material banki" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Bank yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Material qo‘shish</h3>
+          <label>
+            <span>Bank</span>
+            <select name="bankId" id="entry-bank" required></select>
+          </label>
+          <label>
+            <span>Raqam (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="MT-07/26" />
+          </label>
+          <label>
+            <span>Material nomi</span>
+            <input name="title" required minlength="3" maxlength="120" placeholder="Ona tili — matn tahlili taqdimoti" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Material turi</span>
+              <select name="materialType" id="staff-type"></select>
+            </label>
+            <label>
+              <span>Fan</span>
+              <input name="subject" required minlength="2" maxlength="60" placeholder="Ona tili" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Sinf / daraja</span>
+              <input name="grade" required maxlength="40" placeholder="8-B" />
+            </label>
+            <label>
+              <span>Muallif</span>
+              <input name="author" required minlength="2" maxlength="80" placeholder="M. Yusupova" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Holat</span>
+              <select name="status" id="staff-status"></select>
+            </label>
+            <label>
+              <span>Sahifa</span>
+              <input name="pages" type="number" step="1" min="0" max="500" value="0" />
+            </label>
+          </div>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Tavsif</span>
+            <textarea name="note" required minlength="3" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-banks" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>MATERIAL</span>
+    <span>Dars materiallari banki</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
