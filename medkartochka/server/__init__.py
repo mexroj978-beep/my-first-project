@@ -1,0 +1,1 @@
+"""MEDKARTOCHKA server package."""
