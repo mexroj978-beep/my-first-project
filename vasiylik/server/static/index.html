@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VASIYLIK — Vasiylik va homiylik reestri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">VASIYLIK</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Daftar</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">VASIYLIK</p>
+      <h1>O‘quvchi vasiy va homiylik ishlarining bitta reestri.</h1>
+      <p class="lede">Vasiy, homiy, vaqtincha qaramog‘ va davlat himoyasi yozuvlarini kuzating, tekshiring, tasdiqlang.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Daftarni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Vasiylik reestri</h2>
+      <p class="sub">Kodni kiriting — ishlarni ko‘ring yoki yangi yozuv loyihasini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Daftar kodi</span>
+          <input name="code" id="panel-code" maxlength="12" placeholder="7AVASY" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AVASY</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi yozuv</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="3" maxlength="120" placeholder="Buvi vasiylik hujjatlari" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Ish turi</span>
+            <select name="caseType" id="public-type"></select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="caseDate" required maxlength="40" placeholder="2026-03-15" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>O‘quvchi</span>
+            <input name="studentName" required maxlength="80" placeholder="Aziz Karimov" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required maxlength="40" placeholder="6-B" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Vasiy / homiy</span>
+            <input name="guardianName" required maxlength="80" placeholder="Zulfiya Karimova" />
+          </label>
+          <label>
+            <span>Aloqa turi</span>
+            <input name="relation" required maxlength="40" placeholder="Buvi" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Ustuvorlik</span>
+            <select name="priority" id="public-priority"></select>
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+          </label>
+        </div>
+        <label>
+          <span>Izoh</span>
+          <textarea name="note" required minlength="3" maxlength="800" rows="3" placeholder="Hujjatlar, sabab va kuzatuvlar…"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, daftar yarating va vasiylik ishlarini boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Gulnora Yusupova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="panel-form" class="stack-form compact">
+          <h3>Yangi daftar</h3>
+          <label>
+            <span>Daftar nomi</span>
+            <input name="name" required placeholder="12-son maktab vasiylik reestri" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Daftar yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Yozuv qo‘shish</h3>
+          <label>
+            <span>Daftar</span>
+            <select name="panelId" id="entry-panel" required></select>
+          </label>
+          <label>
+            <span>Raqam (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="VS-07/26" />
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="3" maxlength="120" placeholder="Homiy yordam shartnomasi" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Ish turi</span>
+              <select name="caseType" id="staff-type"></select>
+            </label>
+            <label>
+              <span>Sana</span>
+              <input name="caseDate" required maxlength="40" placeholder="2026-03-15" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>O‘quvchi</span>
+              <input name="studentName" required maxlength="80" placeholder="Madina Aliyeva" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" required maxlength="40" placeholder="8-A" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Vasiy / homiy</span>
+              <input name="guardianName" required maxlength="80" placeholder="«Mehr» jamoat fondi" />
+            </label>
+            <label>
+              <span>Aloqa turi</span>
+              <input name="relation" required maxlength="40" placeholder="Homiy tashkilot" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Holat</span>
+              <select name="status" id="staff-status"></select>
+            </label>
+            <label>
+              <span>Ustuvorlik</span>
+              <select name="priority" id="staff-priority"></select>
+            </label>
+          </div>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="note" required minlength="3" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-panels" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>VASIYLIK</span>
+    <span>Vasiylik va homiylik reestri</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
