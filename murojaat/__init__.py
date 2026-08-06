@@ -1,0 +1,1 @@
+"""MUROJAAT — maktab murojaat portali."""

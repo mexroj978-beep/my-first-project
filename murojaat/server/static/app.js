@@ -1,0 +1,393 @@
+const TOKEN_KEY = "murojaat_token";
+
+const state = {
+  token: localStorage.getItem(TOKEN_KEY) || "",
+  meta: null,
+  guestCode: "",
+  guestView: null,
+  staffView: null,
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  const res = await fetch(path, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail = data.detail || "Xatolik";
+    throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+  }
+  return data;
+}
+
+function showView(name) {
+  $$(".view").forEach((el) => {
+    const active = el.id === `view-${name}`;
+    el.hidden = !active;
+    if (active) el.dataset.active = "true";
+    else delete el.dataset.active;
+  });
+  $$(".nav-link").forEach((btn) => {
+    btn.dataset.active = btn.dataset.view === name ? "true" : "false";
+  });
+}
+
+function fillSelect(select, values, labels, preferred) {
+  if (!select) return;
+  select.innerHTML = values
+    .map((v) => `<option value="${v}">${labels[v] || v}</option>`)
+    .join("");
+  if (preferred && values.includes(preferred)) select.value = preferred;
+}
+
+function chips(counts, labels) {
+  return Object.entries(counts || {})
+    .filter(([, n]) => n > 0)
+    .map(([k, n]) => `<span class="chip muted">${labels[k] || k}: ${n}</span>`)
+    .join("");
+}
+
+function renderTicket(ticket, { staff = false } = {}) {
+  const urgent = ticket.isUrgent ? `<span class="chip warn">Shoshilinch</span>` : "";
+  const contact = staff && ticket.contact
+    ? `<p><strong>Aloqa:</strong> ${escapeHtml(ticket.contact)}</p>`
+    : "";
+  const reply = ticket.hasReply
+    ? `<div class="reply"><strong>Javob:</strong> ${escapeHtml(ticket.reply)}</div>`
+    : "";
+  const actions = staff
+    ? `<div class="ticket-actions">
+        <select data-status-for="${ticket.id}">
+          ${(state.meta?.statuses || [])
+            .map(
+              (s) =>
+                `<option value="${s}" ${s === ticket.status ? "selected" : ""}>${
+                  state.meta.statusLabels[s] || s
+                }</option>`,
+            )
+            .join("")}
+        </select>
+        <input data-reply-for="${ticket.id}" placeholder="Javob matni" value="${escapeAttr(
+          ticket.reply || "",
+        )}" maxlength="600" />
+        <button type="button" class="btn ghost small" data-save="${ticket.id}">Saqlash</button>
+        <button type="button" class="btn danger small" data-del="${ticket.id}">O‘chirish</button>
+      </div>`
+    : "";
+
+  return `<article class="ticket" data-id="${ticket.id}">
+    <div class="ticket-head">
+      <strong>${escapeHtml(ticket.number)} · ${escapeHtml(ticket.title)}</strong>
+      <span>
+        <span class="chip">${escapeHtml(ticket.kindLabel)}</span>
+        <span class="chip">${escapeHtml(ticket.priorityLabel)}</span>
+        <span class="chip">${escapeHtml(ticket.statusLabel)}</span>
+        ${urgent}
+      </span>
+    </div>
+    <p>${escapeHtml(ticket.body)}</p>
+    <p class="meta-line">
+      <span>${escapeHtml(ticket.authorName)}</span>
+    </p>
+    ${contact}
+    ${reply}
+    ${actions}
+  </article>`;
+}
+
+function renderGuest(view) {
+  const box = $("#guest-result");
+  const form = $("#public-ticket-form");
+  if (!view) {
+    box.hidden = true;
+    form.hidden = true;
+    return;
+  }
+  const p = view.portal;
+  box.hidden = false;
+  form.hidden = false;
+  box.innerHTML = `<div class="board-card">
+    <h3>${escapeHtml(p.name)}</h3>
+    <div class="meta-line">
+      <span>${escapeHtml(p.school)}</span>
+      <span>Kod: <strong>${escapeHtml(p.code)}</strong></span>
+      <span>${escapeHtml(p.term || "")}</span>
+      <span>Mas’ul: ${escapeHtml(p.staffName || "—")}</span>
+    </div>
+    <div class="meta-line">
+      <span class="chip">Jami: ${view.ticketsCount}</span>
+      <span class="chip">Yangi: ${view.newCount}</span>
+      <span class="chip warn">Shoshilinch: ${view.urgentCount}</span>
+      ${chips(view.statusCounts, view.statusLabels)}
+    </div>
+    ${
+      view.tickets.length
+        ? view.tickets.map((t) => renderTicket(t)).join("")
+        : `<p class="empty">Hali ochiq murojaat yo‘q.</p>`
+    }
+  </div>`;
+}
+
+function renderStaff(view) {
+  const box = $("#staff-portals");
+  if (!view) {
+    box.innerHTML = "";
+    return;
+  }
+  const select = $("#ticket-portal");
+  select.innerHTML = view.portals
+    .map((p) => `<option value="${p.id}">${escapeHtml(p.name)} (${p.code})</option>`)
+    .join("");
+
+  if (!view.portals.length) {
+    box.innerHTML = `<p class="empty">Avval portal yarating.</p>`;
+    return;
+  }
+
+  box.innerHTML = view.portals
+    .map((p) => {
+      return `<div class="board-card" data-portal="${p.id}">
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="meta-line">
+          <span>${escapeHtml(p.school)}</span>
+          <span>Kod: <strong>${escapeHtml(p.code)}</strong></span>
+          <span class="chip">Jami: ${p.ticketsCount}</span>
+          <span class="chip">Yangi: ${p.newCount}</span>
+          <span class="chip warn">Shoshilinch: ${p.urgentCount}</span>
+        </div>
+        ${
+          p.tickets.length
+            ? p.tickets.map((t) => renderTicket(t, { staff: true })).join("")
+            : `<p class="empty">Murojaat yo‘q.</p>`
+        }
+      </div>`;
+    })
+    .join("");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replaceAll("'", "&#39;");
+}
+
+function applyMeta(meta) {
+  state.meta = meta;
+  fillSelect($("#public-kind"), meta.kinds, meta.kindLabels, "shikoyat");
+  fillSelect($("#public-priority"), meta.priorities, meta.priorityLabels, "oddiy");
+  fillSelect($("#staff-kind"), meta.kinds, meta.kindLabels, "shikoyat");
+  fillSelect($("#staff-priority"), meta.priorities, meta.priorityLabels, "oddiy");
+  fillSelect($("#staff-status"), meta.statuses, meta.statusLabels, "yangi");
+}
+
+async function loadMeta() {
+  const meta = await api("/api/meta");
+  applyMeta(meta);
+}
+
+async function loadGuest(code) {
+  const view = await api(`/api/public/portal/${encodeURIComponent(code)}`);
+  state.guestCode = view.portal.code;
+  state.guestView = view;
+  $("#portal-code").value = view.portal.code;
+  renderGuest(view);
+}
+
+async function loadStaff() {
+  if (!state.token) {
+    $("#staff-auth").hidden = false;
+    $("#staff-board").hidden = true;
+    return;
+  }
+  try {
+    const view = await api("/api/me");
+    state.staffView = view;
+    $("#staff-auth").hidden = true;
+    $("#staff-board").hidden = false;
+    $("#staff-hello").textContent = `Salom, ${view.staff.name}`;
+    renderStaff(view);
+  } catch {
+    state.token = "";
+    localStorage.removeItem(TOKEN_KEY);
+    $("#staff-auth").hidden = false;
+    $("#staff-board").hidden = true;
+  }
+}
+
+function wireNav() {
+  $$("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.view;
+      if (name === "home") showView("home");
+      else showView(name);
+      if (name === "staff") loadStaff();
+    });
+  });
+  $("#brand-home").addEventListener("click", (e) => {
+    e.preventDefault();
+    showView("home");
+  });
+}
+
+function wireGuest() {
+  $("#guest-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const code = new FormData(e.target).get("code");
+    try {
+      await loadGuest(String(code));
+    } catch (err) {
+      $("#guest-result").hidden = false;
+      $("#guest-result").innerHTML = `<p class="form-note error">${escapeHtml(err.message)}</p>`;
+      $("#public-ticket-form").hidden = true;
+    }
+  });
+
+  $("#use-demo").addEventListener("click", async () => {
+    $("#portal-code").value = state.meta?.demoPortalCode || "7AMRJT";
+    await loadGuest($("#portal-code").value);
+  });
+
+  $("#public-ticket-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const note = $("#public-ticket-note");
+    note.hidden = true;
+    const fd = new FormData(e.target);
+    try {
+      await api(`/api/public/portal/${encodeURIComponent(state.guestCode)}/tickets`, {
+        method: "POST",
+        body: JSON.stringify({
+          title: fd.get("title"),
+          kind: fd.get("kind"),
+          priority: fd.get("priority"),
+          authorName: fd.get("authorName"),
+          contact: fd.get("contact"),
+          body: fd.get("body"),
+        }),
+      });
+      e.target.reset();
+      fillSelect($("#public-kind"), state.meta.kinds, state.meta.kindLabels, "shikoyat");
+      fillSelect(
+        $("#public-priority"),
+        state.meta.priorities,
+        state.meta.priorityLabels,
+        "oddiy",
+      );
+      note.hidden = false;
+      note.className = "form-note";
+      note.textContent = "Murojaat yuborildi.";
+      await loadGuest(state.guestCode);
+    } catch (err) {
+      note.hidden = false;
+      note.className = "form-note error";
+      note.textContent = err.message;
+    }
+  });
+}
+
+function wireStaff() {
+  $("#register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = await api("/api/staff/register", {
+      method: "POST",
+      body: JSON.stringify({ name: fd.get("name"), phone: fd.get("phone") }),
+    });
+    state.token = res.token;
+    localStorage.setItem(TOKEN_KEY, state.token);
+    await loadStaff();
+  });
+
+  $("#logout").addEventListener("click", () => {
+    state.token = "";
+    localStorage.removeItem(TOKEN_KEY);
+    state.staffView = null;
+    loadStaff();
+  });
+
+  $("#portal-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    await api("/api/portals", {
+      method: "POST",
+      body: JSON.stringify({
+        name: fd.get("name"),
+        school: fd.get("school"),
+        term: fd.get("term") || "",
+      }),
+    });
+    e.target.reset();
+    await loadStaff();
+  });
+
+  $("#ticket-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    await api("/api/tickets", {
+      method: "POST",
+      body: JSON.stringify({
+        portalId: fd.get("portalId"),
+        number: fd.get("number") || "",
+        title: fd.get("title"),
+        kind: fd.get("kind"),
+        priority: fd.get("priority"),
+        status: fd.get("status"),
+        authorName: fd.get("authorName"),
+        contact: fd.get("contact"),
+        body: fd.get("body"),
+      }),
+    });
+    e.target.reset();
+    fillSelect($("#staff-kind"), state.meta.kinds, state.meta.kindLabels, "shikoyat");
+    fillSelect(
+      $("#staff-priority"),
+      state.meta.priorities,
+      state.meta.priorityLabels,
+      "oddiy",
+    );
+    fillSelect($("#staff-status"), state.meta.statuses, state.meta.statusLabels, "yangi");
+    await loadStaff();
+  });
+
+  $("#staff-portals").addEventListener("click", async (e) => {
+    const saveBtn = e.target.closest("[data-save]");
+    const delBtn = e.target.closest("[data-del]");
+    if (saveBtn) {
+      const id = saveBtn.dataset.save;
+      const status = $(`[data-status-for="${id}"]`).value;
+      const reply = $(`[data-reply-for="${id}"]`).value;
+      await api(`/api/tickets/${id}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ status, reply }),
+      });
+      await loadStaff();
+    }
+    if (delBtn) {
+      const id = delBtn.dataset.del;
+      if (!confirm("Murojaatni o‘chirasizmi?")) return;
+      await api(`/api/tickets/${id}`, { method: "DELETE" });
+      await loadStaff();
+    }
+  });
+}
+
+async function init() {
+  wireNav();
+  wireGuest();
+  wireStaff();
+  showView("home");
+  await loadMeta();
+  if (state.token) await loadStaff();
+}
+
+init().catch((err) => {
+  console.error(err);
+});
