@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UYVAZIFA — Uy vazifalari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="plan-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">UYVAZIFA</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Daftarlar</button>
+      <button type="button" class="nav-link" data-view="staff">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">UYVAZIFA</p>
+      <h1>Uy vazifasini bering, kuzating va baholang — bitta daftarda.</h1>
+      <p class="lede">Yozma, test va loyihalarni muddat bilan belgilang; kod orqali ochiq ko‘ring.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Daftarini ko‘rish</button>
+        <button type="button" class="btn ghost" data-view="staff">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Daftarlar</h2>
+      <p class="sub">Daftar kodini kiriting — uy vazifalari chiqadi.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Daftar kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AUYVZ" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ko‘rish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AUYVZ</button></p>
+      <div id="guest-result" class="result" hidden></div>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>O‘qituvchi</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, daftar yarating va vazifalarni boshqaring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Sevara Normatova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi daftar</h3>
+          <label>
+            <span>Daftar nomi</span>
+            <input name="name" required placeholder="7-A uy vazifalari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Daftar yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Uy vazifa qo‘shish</h3>
+          <label>
+            <span>Daftar</span>
+            <select name="boardId" id="entry-board" required></select>
+          </label>
+          <label>
+            <span>Vazifa raqami</span>
+            <input name="number" required maxlength="40" placeholder="U-07/26" />
+          </label>
+          <label>
+            <span>Vazifa nomi</span>
+            <input name="title" required maxlength="120" placeholder="Kvadrat tenglamalar" />
+          </label>
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="entry-kind" required>
+              <option value="yozma" selected>Yozma</option>
+              <option value="ogzaki">Og‘zaki</option>
+              <option value="test">Test</option>
+              <option value="loyiha">Loyiha</option>
+              <option value="ijodiy">Ijodiy</option>
+              <option value="amaliy">Amaliy</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </label>
+          <label>
+            <span>Fan</span>
+            <select name="level" id="entry-level" required>
+              <option value="matematika" selected>Matematika</option>
+              <option value="ona_tili">Ona tili</option>
+              <option value="adabiyot">Adabiyot</option>
+              <option value="ingliz">Ingliz tili</option>
+              <option value="fizika">Fizika</option>
+              <option value="informatika">Informatika</option>
+              <option value="boshqa">Boshqa fan</option>
+            </select>
+          </label>
+          <label>
+            <span>Muddat</span>
+            <input name="dueDate" type="date" required />
+          </label>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="entry-status" required>
+              <option value="berildi" selected>Berildi</option>
+              <option value="bajarilmoqda">Bajarilmoqda</option>
+              <option value="topshirildi">Topshirildi</option>
+              <option value="tekshiruvda">Tekshiruvda</option>
+              <option value="baholandi">Baholandi</option>
+              <option value="kechikdi">Kechikdi</option>
+              <option value="arxiv">Arxiv</option>
+            </select>
+          </label>
+          <label>
+            <span>Sinf / o‘quvchi</span>
+            <input name="scope" required maxlength="80" placeholder="7-A sinf" />
+          </label>
+          <label>
+            <span>Izoh (ixtiyoriy)</span>
+            <input name="detail" maxlength="300" placeholder="§12, 1–10 misollar" />
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <p id="staff-msg" class="msg" hidden></p>
+        <div id="boards-list" class="boards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>UYVAZIFA · uy vazifalari daftari</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

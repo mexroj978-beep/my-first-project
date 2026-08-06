@@ -1,0 +1,1 @@
+"""UYVAZIFA tests."""
