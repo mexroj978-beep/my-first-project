@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUDIT — Maktab ichki auditi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">AUDIT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Auditor</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">AUDIT</p>
+      <h1>Ichki topilmalarni yozing — og‘irlik va chorani kuzating.</h1>
+      <p class="lede">Moliyaviy, xavfsizlik, hujjat va boshqa domenlardagi topilmalarni qayd eting; auditor bartaraf etadi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Topilma yuborish</button>
+        <button type="button" class="btn ghost" data-view="staff">Auditor paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Audit paneli</h2>
+      <p class="sub">Kodni kiriting — ochiq topilmalarni ko‘ring yoki yangisini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="board-code" maxlength="12" placeholder="7AUDIT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AUDIT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-finding-form" class="stack-form compact" hidden>
+        <h3>Yangi topilma</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Yong‘in o‘chirgich muddati" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Domen</span>
+            <select name="domain" id="public-domain"></select>
+          </label>
+          <label>
+            <span>Og‘irlik</span>
+            <select name="severity" id="public-severity"></select>
+          </label>
+        </div>
+        <label>
+          <span>Ismingiz</span>
+          <input name="authorName" required minlength="2" maxlength="80" placeholder="Dilshod Karimov" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Tavsif</span>
+          <textarea name="body" required minlength="5" maxlength="800" rows="4" placeholder="Nima aniqlanganini qisqa yozing."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-finding-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Auditor</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, audit paneli yarating va kritik topilmalarga chora yozing.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilshod Karimov" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="board-form" class="stack-form compact">
+          <h3>Yangi audit paneli</h3>
+          <label>
+            <span>Panel nomi</span>
+            <input name="name" required placeholder="1-son maktab ichki auditi" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Panel yaratish</button>
+        </form>
+
+        <form id="finding-form" class="stack-form compact">
+          <h3>Topilma qo‘shish</h3>
+          <label>
+            <span>Panel</span>
+            <select name="boardId" id="finding-board" required></select>
+          </label>
+          <label>
+            <span>Topilma raqami (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="A-07/26" />
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Kassa kitobi" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Domen</span>
+              <select name="domain" id="staff-domain"></select>
+            </label>
+            <label>
+              <span>Og‘irlik</span>
+              <select name="severity" id="staff-severity"></select>
+            </label>
+          </div>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="staff-status"></select>
+          </label>
+          <label>
+            <span>Muallif</span>
+            <input name="authorName" required minlength="2" maxlength="80" placeholder="Ichki auditor" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Tavsif</span>
+            <textarea name="body" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-boards" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AUDIT</span>
+    <span>Maktab ichki auditi</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
