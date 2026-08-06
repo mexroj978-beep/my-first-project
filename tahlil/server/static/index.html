@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAHLIL — Maktab dars tahlili</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TAHLIL</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TAHLIL</p>
+      <h1>Dars kuzatuvi — baho va tavsiyani bir joyda.</h1>
+      <p class="lede">Ochiq dars, o‘zaro tashrif va nazorat tahlillarini yuriting: o‘qituvchi, fan, sinf va sifat bahosi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Panelni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Tahlil paneli</h2>
+      <p class="sub">Kodni kiriting — dars tahlillarini ko‘ring yoki yangi loyiha yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="panel-code" maxlength="12" placeholder="7ATAHL" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATAHL</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi dars tahlili</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="3" maxlength="120" placeholder="Algebra — kvadrat tenglamalar" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Kuzatuv turi</span>
+            <select name="visitType" id="public-type"></select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="lessonDate" required maxlength="40" placeholder="2026-03-12" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>O‘qituvchi</span>
+            <input name="teacher" required minlength="2" maxlength="80" placeholder="J. Aliyev" />
+          </label>
+          <label>
+            <span>Kuzatuvchi</span>
+            <input name="observer" required minlength="2" maxlength="80" placeholder="N. Qodirova" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Fan</span>
+            <input name="subject" required minlength="2" maxlength="60" placeholder="Matematika" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required minlength="1" maxlength="20" placeholder="9-A" />
+          </label>
+        </div>
+        <label>
+          <span>Baho (0–100)</span>
+          <input name="score" type="number" step="1" min="0" max="100" value="0" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Kuzatuv izohi</span>
+          <textarea name="note" required minlength="3" maxlength="800" rows="3" placeholder="Kuchli tomonlar va kuzatuvlar…"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, tahlil paneli yarating va dars kuzatuvlarini tasdiqlang.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Nilufar Qodirova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="panel-form" class="stack-form compact">
+          <h3>Yangi tahlil paneli</h3>
+          <label>
+            <span>Panel nomi</span>
+            <input name="name" required placeholder="1-son maktab dars tahlili" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Panel yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Tahlil qo‘shish</h3>
+          <label>
+            <span>Panel</span>
+            <select name="panelId" id="entry-panel" required></select>
+          </label>
+          <label>
+            <span>Raqam (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="T-07/26" />
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="3" maxlength="120" placeholder="Ona tili — matn tahlili" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Kuzatuv turi</span>
+              <select name="visitType" id="staff-type"></select>
+            </label>
+            <label>
+              <span>Sana</span>
+              <input name="lessonDate" required maxlength="40" placeholder="2026-03-18" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>O‘qituvchi</span>
+              <input name="teacher" required minlength="2" maxlength="80" placeholder="M. Yusupova" />
+            </label>
+            <label>
+              <span>Kuzatuvchi</span>
+              <input name="observer" required minlength="2" maxlength="80" placeholder="Metodist" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Fan</span>
+              <input name="subject" required minlength="2" maxlength="60" placeholder="Ona tili" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" required minlength="1" maxlength="20" placeholder="7-B" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Baho</span>
+              <input name="score" type="number" step="1" min="0" max="100" value="0" />
+            </label>
+            <label>
+              <span>Holat</span>
+              <select name="status" id="staff-status"></select>
+            </label>
+          </div>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Kuzatuv izohi</span>
+            <textarea name="note" required minlength="3" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-panels" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>TAHLIL</span>
+    <span>Maktab dars tahlili</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
