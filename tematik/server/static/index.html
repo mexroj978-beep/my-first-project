@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEMATIK — Maktab tematik reja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">TEMATIK</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">TEMATIK</p>
+      <h1>Choraklik va yillik tematik rejani bir joyda.</h1>
+      <p class="lede">Fan, soat va mavzu ketma-ketligini yuriting: loyihadan tasdiqlashgacha, amaldagi rejagacha.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Panelni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Tematik reja paneli</h2>
+      <p class="sub">Kodni kiriting — rejalarini ko‘ring yoki yangi loyiha yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="panel-code" maxlength="12" placeholder="7ATEMT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ATEMT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi tematik reja</h3>
+        <label>
+          <span>Mavzu / reja nomi</span>
+          <input name="title" required minlength="3" maxlength="120" placeholder="Algebra — kvadrat tenglamalar bloki" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Reja turi</span>
+            <select name="planType" id="public-type"></select>
+          </label>
+          <label>
+            <span>Davr</span>
+            <input name="period" required maxlength="40" placeholder="III chorak" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Muallif (o‘qituvchi)</span>
+            <input name="teacher" required minlength="2" maxlength="80" placeholder="J. Aliyev" />
+          </label>
+          <label>
+            <span>Koordinator</span>
+            <input name="coordinator" required minlength="2" maxlength="80" placeholder="Metodbirlashma raisi" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Fan</span>
+            <input name="subject" required minlength="2" maxlength="60" placeholder="Matematika" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required minlength="1" maxlength="20" placeholder="9-A" />
+          </label>
+        </div>
+        <label>
+          <span>Soat (0–500)</span>
+          <input name="hours" type="number" step="1" min="0" max="500" value="0" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Reja izohi</span>
+          <textarea name="note" required minlength="3" maxlength="800" rows="3" placeholder="Mavzu ketma-ketligi va soatlar…"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, tematik reja paneli yarating va rejalarini tasdiqlang.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Karimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="panel-form" class="stack-form compact">
+          <h3>Yangi tematik reja paneli</h3>
+          <label>
+            <span>Panel nomi</span>
+            <input name="name" required placeholder="1-son maktab tematik rejalar" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Panel yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact">
+          <h3>Reja qo‘shish</h3>
+          <label>
+            <span>Panel</span>
+            <select name="panelId" id="entry-panel" required></select>
+          </label>
+          <label>
+            <span>Raqam (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="TM-07/26" />
+          </label>
+          <label>
+            <span>Mavzu / reja nomi</span>
+            <input name="title" required minlength="3" maxlength="120" placeholder="Ona tili — matn tahlili moduli" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Reja turi</span>
+              <select name="planType" id="staff-type"></select>
+            </label>
+            <label>
+              <span>Davr</span>
+              <input name="period" required maxlength="40" placeholder="II chorak" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Muallif</span>
+              <input name="teacher" required minlength="2" maxlength="80" placeholder="M. Yusupova" />
+            </label>
+            <label>
+              <span>Koordinator</span>
+              <input name="coordinator" required minlength="2" maxlength="80" placeholder="Fan rahbari" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Fan</span>
+              <input name="subject" required minlength="2" maxlength="60" placeholder="Ona tili" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" required minlength="1" maxlength="20" placeholder="7-B" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Soat</span>
+              <input name="hours" type="number" step="1" min="0" max="500" value="0" />
+            </label>
+            <label>
+              <span>Holat</span>
+              <select name="status" id="staff-status"></select>
+            </label>
+          </div>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Reja izohi</span>
+            <textarea name="note" required minlength="3" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-panels" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>TEMATIK</span>
+    <span>Maktab tematik reja</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
