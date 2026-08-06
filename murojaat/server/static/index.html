@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MUROJAAT — Maktab murojaatlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="leaf-drift" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">MUROJAAT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Portal</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">MUROJAAT</p>
+      <h1>Maktabga murojaat yuboring — javobni kuzating.</h1>
+      <p class="lede">Shikoyat, taklif yoki arizani portal kodi orqali yuboring; mas’ul javob beradi va holatni yangilaydi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Murojaat yuborish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Portal</h2>
+      <p class="sub">Kodni kiriting — ochiq murojaatlarni ko‘ring yoki yangisini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Portal kodi</span>
+          <input name="code" id="portal-code" maxlength="12" placeholder="7AMRJT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7AMRJT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-ticket-form" class="stack-form compact" hidden>
+        <h3>Yangi murojaat</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Oshxonada navbat" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="public-kind"></select>
+          </label>
+          <label>
+            <span>Ustuvorlik</span>
+            <select name="priority" id="public-priority"></select>
+          </label>
+        </div>
+        <label>
+          <span>Ismingiz</span>
+          <input name="authorName" required minlength="2" maxlength="80" placeholder="Aziza Karimova" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Matn</span>
+          <textarea name="body" required minlength="5" maxlength="800" rows="4" placeholder="Muammoni qisqa va aniq yozing"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-ticket-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, portal yarating va murojaatlarga javob bering.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Rahimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="portal-form" class="stack-form compact">
+          <h3>Yangi portal</h3>
+          <label>
+            <span>Portal nomi</span>
+            <input name="name" required placeholder="1-son maktab murojaatlari" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Portal yaratish</button>
+        </form>
+
+        <form id="ticket-form" class="stack-form compact">
+          <h3>Murojaat qo‘shish</h3>
+          <label>
+            <span>Portal</span>
+            <select name="portalId" id="ticket-portal" required></select>
+          </label>
+          <label>
+            <span>Murojaat raqami (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="M-07/26" />
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Wi‑Fi ishlamayapti" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Tur</span>
+              <select name="kind" id="staff-kind"></select>
+            </label>
+            <label>
+              <span>Ustuvorlik</span>
+              <select name="priority" id="staff-priority"></select>
+            </label>
+          </div>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="staff-status"></select>
+          </label>
+          <label>
+            <span>Muallif</span>
+            <input name="authorName" required minlength="2" maxlength="80" placeholder="8-B sinf" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Matn</span>
+            <textarea name="body" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-portals" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>MUROJAAT</span>
+    <span>Maktab murojaat portali</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
