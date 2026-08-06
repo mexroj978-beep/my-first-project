@@ -1,0 +1,1 @@
+"""KUZATUV — dars kuzatuvi paneli."""
