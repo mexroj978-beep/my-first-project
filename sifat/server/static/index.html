@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIFAT — Maktab xizmat sifati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">SIFAT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Mas’ul</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">SIFAT</p>
+      <h1>Maktab xizmatini baholang — o‘rtacha ballni kuzating.</h1>
+      <p class="lede">Oshxona, tozalik, dars va boshqa yo‘nalishlarni 1–5 ball bilan baholang; mas’ul chora ko‘radi.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Baho yuborish</button>
+        <button type="button" class="btn ghost" data-view="staff">Mas’ul paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Sifat paneli</h2>
+      <p class="sub">Kodni kiriting — ochiq baholarni ko‘ring yoki yangisini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="panel-code" maxlength="12" placeholder="7ASIFT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ASIFT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-review-form" class="stack-form compact" hidden>
+        <h3>Yangi baho</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Oshxona menyusi" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Yo‘nalish</span>
+            <select name="area" id="public-area"></select>
+          </label>
+          <label>
+            <span>Ball (1–5)</span>
+            <select name="score" id="public-score"></select>
+          </label>
+        </div>
+        <label>
+          <span>Ismingiz</span>
+          <input name="authorName" required minlength="2" maxlength="80" placeholder="Aziza Karimova" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Izoh</span>
+          <textarea name="body" required minlength="5" maxlength="800" rows="4" placeholder="Nimani yaxshi yoki yomon deb hisoblaysiz?"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-review-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Mas’ul</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, sifat paneli yarating va past ballarga chora ko‘ring.</p>
+
+      <div id="staff-auth">
+        <form id="register-form" class="stack-form">
+          <label>
+            <span>Ism familiya</span>
+            <input name="name" required minlength="2" placeholder="Dilnoza Rahimova" />
+          </label>
+          <label>
+            <span>Telefon</span>
+            <input name="phone" required minlength="9" placeholder="+99890..." />
+          </label>
+          <button class="btn primary" type="submit">Davom etish</button>
+        </form>
+      </div>
+
+      <div id="staff-board" hidden>
+        <div class="office-head">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+        </div>
+
+        <form id="panel-form" class="stack-form compact">
+          <h3>Yangi sifat paneli</h3>
+          <label>
+            <span>Panel nomi</span>
+            <input name="name" required placeholder="1-son maktab sifat paneli" />
+          </label>
+          <label>
+            <span>Maktab</span>
+            <input name="school" required placeholder="12-son maktab" />
+          </label>
+          <label>
+            <span>O‘quv yili (ixtiyoriy)</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Panel yaratish</button>
+        </form>
+
+        <form id="review-form" class="stack-form compact">
+          <h3>Baho qo‘shish</h3>
+          <label>
+            <span>Panel</span>
+            <select name="panelId" id="review-panel" required></select>
+          </label>
+          <label>
+            <span>Baho raqami (ixtiyoriy)</span>
+            <input name="number" maxlength="40" placeholder="S-07/26" />
+          </label>
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Medpunkt navbati" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Yo‘nalish</span>
+              <select name="area" id="staff-area"></select>
+            </label>
+            <label>
+              <span>Ball</span>
+              <select name="score" id="staff-score"></select>
+            </label>
+          </div>
+          <label>
+            <span>Holat</span>
+            <select name="status" id="staff-status"></select>
+          </label>
+          <label>
+            <span>Muallif</span>
+            <input name="authorName" required minlength="2" maxlength="80" placeholder="8-B sinf" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" placeholder="+99890..." />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="body" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-panels" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>SIFAT</span>
+    <span>Maktab xizmat sifati</span>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
