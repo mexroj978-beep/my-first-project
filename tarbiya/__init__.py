@@ -1,0 +1,1 @@
+"""TARBIYA — maktab tarbiya jurnali."""
