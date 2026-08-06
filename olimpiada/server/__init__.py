@@ -1,0 +1,1 @@
+"""OLIMPIADA server package."""

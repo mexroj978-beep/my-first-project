@@ -1,0 +1,1 @@
+"""OLIMPIADA — maktab olimpiadasi ishtirokchilari."""
