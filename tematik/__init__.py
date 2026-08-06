@@ -1,1 +1,0 @@
-"""TEMATIK — maktab tematik reja."""
