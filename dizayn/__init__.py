@@ -1,0 +1,1 @@
+"""DIZAYN — dizayn fikrlash paneli."""
