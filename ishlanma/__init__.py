@@ -1,0 +1,1 @@
+"""ISHLANMA — dars ishlanmalari paneli."""
