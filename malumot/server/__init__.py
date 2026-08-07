@@ -1,0 +1,1 @@
+"""MALUMOT server package."""
