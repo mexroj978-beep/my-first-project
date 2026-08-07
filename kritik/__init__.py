@@ -1,0 +1,1 @@
+"""KRITIK — kritikk fikrlash paneli."""
