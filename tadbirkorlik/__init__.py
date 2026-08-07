@@ -1,0 +1,1 @@
+"""TADBIRKORLIK — tadbirkorlik paneli."""
