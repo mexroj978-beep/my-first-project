@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DAFTAR — Elektron sinf daftari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">DAFTAR</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Daftar</button>
+      <button type="button" class="nav-link" data-view="staff">O‘qituvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">DAFTAR</p>
+      <h1>Sinf daftari — ochiq va aniq.</h1>
+      <p class="lede">Fan, baho turi va o‘quvchi baholarini bitta elektron daftarda yuriting.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Daftarni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">O‘qituvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Sinf daftari</h2>
+      <p class="sub">Kodni kiriting — yozuvlarni ko‘ring yoki yangi baho qo‘shing.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Daftar kodi</span>
+          <input name="code" id="daftar-code" maxlength="12" placeholder="7ADAFT" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ADAFT</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi baho yozuvi</h3>
+        <label>
+          <span>Mavzu</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Kvadrat tenglamalar" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Fan</span>
+            <select name="subject" id="public-subject"></select>
+          </label>
+          <label>
+            <span>Baho turi</span>
+            <select name="markKind" id="public-mark-kind"></select>
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Soat</span>
+            <select name="hour" id="public-hour"></select>
+          </label>
+          <label>
+            <span>Sana</span>
+            <input name="date" type="date" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>O‘quvchi</span>
+            <input name="student" required minlength="2" maxlength="80" placeholder="Ism familiya" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required maxlength="40" placeholder="7-A" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>O‘qituvchi</span>
+            <input name="teacher" required minlength="2" maxlength="80" placeholder="Ism familiya" />
+          </label>
+          <label>
+            <span>Baho (1–5)</span>
+            <select name="grade" id="public-grade">
+              <option value="">—</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Izoh</span>
+          <textarea name="notes" required minlength="5" maxlength="800" rows="3" placeholder="Qisqa izoh"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>O‘qituvchi paneli</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, daftar yarating, baho yozuvlarini boshqaring.</p>
+
+      <form id="register-form" class="stack-form" data-staff-step="register">
+        <label>
+          <span>Ism</span>
+          <input name="name" required minlength="2" maxlength="80" placeholder="Dilnoza Karimova" />
+        </label>
+        <label>
+          <span>Telefon</span>
+          <input name="phone" required minlength="9" maxlength="20" placeholder="+99890..." />
+        </label>
+        <button class="btn primary" type="submit">Kirish</button>
+      </form>
+
+      <div id="staff-workspace" hidden>
+        <form id="daftar-form" class="stack-form compact">
+          <h3>Yangi daftar</h3>
+          <label>
+            <span>Daftar nomi</span>
+            <input name="name" required minlength="2" maxlength="80" placeholder="7-A sinf daftari" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Maktab</span>
+              <input name="school" required minlength="2" maxlength="80" placeholder="1-son maktab" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" maxlength="40" placeholder="7-A" />
+            </label>
+          </div>
+          <label>
+            <span>O‘quv yili</span>
+            <input name="term" maxlength="40" placeholder="2025–2026" />
+          </label>
+          <button class="btn primary" type="submit">Yaratish</button>
+        </form>
+
+        <form id="entry-form" class="stack-form compact" hidden>
+          <h3>Yozuv qo‘shish</h3>
+          <input type="hidden" name="daftarId" id="entry-daftar-id" />
+          <label>
+            <span>Mavzu</span>
+            <input name="title" required minlength="2" maxlength="120" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Raqam</span>
+              <input name="number" maxlength="40" placeholder="avto" />
+            </label>
+            <label>
+              <span>Fan</span>
+              <select name="subject" id="staff-subject"></select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Baho turi</span>
+              <select name="markKind" id="staff-mark-kind"></select>
+            </label>
+            <label>
+              <span>Soat</span>
+              <select name="hour" id="staff-hour"></select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Sana</span>
+              <input name="date" type="date" />
+            </label>
+            <label>
+              <span>Baho (1–5)</span>
+              <select name="grade" id="staff-grade">
+                <option value="">—</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>O‘quvchi</span>
+              <input name="student" required minlength="2" maxlength="80" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" required maxlength="40" />
+            </label>
+          </div>
+          <label>
+            <span>O‘qituvchi</span>
+            <input name="teacher" required minlength="2" maxlength="80" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="notes" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Qo‘shish</button>
+        </form>
+
+        <div id="staff-result" class="result"></div>
+        <button type="button" class="btn ghost small" id="logout">Chiqish</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>DAFTAR · Elektron sinf daftari</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
