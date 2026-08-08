@@ -1,0 +1,1 @@
+"""FOTO — maktab fotografiya paneli."""
