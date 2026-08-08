@@ -52,6 +52,14 @@ Body: {"card_id":"001","device_code":"GATE_IN_01","direction":"in"}
 
 Batafsil: **deploy/PRODUCTION.md**
 
+## Mini-dasturlar
+
+| Dastur | Ishga tushirish | Port |
+|--------|-----------------|------|
+| **MULOQOT** — maktab aloqa paneli | `python muloqot/start.py` | 23700 |
+
+Demo panel kodi: **7AMULO**
+
 ## Fayllar
 
 | Fayl | Vazifa |
@@ -61,3 +69,4 @@ Batafsil: **deploy/PRODUCTION.md**
 | scripts/seed.py | Namuna ma'lumotlar |
 | scripts/backup_db.py | DB zaxira nusxasi |
 | deploy/PRODUCTION.md | HTTPS, PostgreSQL, nginx |
+| muloqot/ | MULOQOT mini-dasturi |
