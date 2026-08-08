@@ -1,0 +1,1 @@
+"""BLOG — maktab blog paneli."""
