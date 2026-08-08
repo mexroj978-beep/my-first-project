@@ -1,0 +1,1 @@
+"""BYULLETEN — maktab byulleteni paneli."""
