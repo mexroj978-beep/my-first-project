@@ -1,1 +1,1 @@
-"""GERBARIY server package."""
+"""QUSH server package."""
