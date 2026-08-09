@@ -1,0 +1,1 @@
+"""METEO — maktab meteorologiya stansiyasi."""
