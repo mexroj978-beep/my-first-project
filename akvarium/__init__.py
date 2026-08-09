@@ -1,0 +1,1 @@
+"""AKVARIUM — maktab akvarium jurnali."""
