@@ -1,0 +1,1 @@
+"""KAPALAK server paketi."""
