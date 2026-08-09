@@ -68,7 +68,7 @@ def test_meta_and_demo_panel() -> None:
     assert body["talkCount"] >= 4
     assert body["acceptedCount"] >= 1
     assert body["waitingCount"] >= 1
-    assert "Jun holati — biologik burchak" in [
+    assert "Tikan holati — biologik burchak" in [
         e["title"] for e in body["entries"]
     ]
     assert "TP-01/26" in [e["number"] for e in body["entries"]]
@@ -96,7 +96,7 @@ def test_public_submit_and_teacher_flow() -> None:
     entry = submitted.json()["entry"]
     assert entry["status"] == "kutilmoqda"
     assert entry["pillarLabel"] == "Kuzatuvchi"
-    assert entry["kindLabel"] == "Sakrash / harakat"
+    assert entry["kindLabel"] == "Yugurish / harakat"
     assert entry["rhythmLabel"] == "Dala kuzatuvi"
     assert entry["isWaiting"] is True
     assert "contact" not in entry
@@ -145,7 +145,7 @@ def test_public_submit_and_teacher_flow() -> None:
             "className": "8-B",
             "author": "Madina",
             "rating": 5,
-            "practice": "Jun 3.6 sm, jadval to‘liq, tozalash aniq",
+            "practice": "Tikan 2.3 sm, jadval to‘liq, tozalash aniq",
             "nextStep": "O‘lchov jadvalini doskaga chiqarish",
             "status": "kutilmoqda",
             "contact": "lola@maktab.uz",
@@ -228,7 +228,7 @@ def test_public_submit_and_teacher_flow() -> None:
             "status": "bajarildi",
             "rating": 4,
             "notes": "O‘lchov muvaffaqiyatli yakunlandi.",
-            "practice": "Jun 3.6 sm, jadval to‘liq, tozalash aniq",
+            "practice": "Tikan 2.3 sm, jadval to‘liq, tozalash aniq",
             "nextStep": "O‘lchov jadvalini doskaga chiqarish",
         },
     )
