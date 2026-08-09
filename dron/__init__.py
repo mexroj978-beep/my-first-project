@@ -1,0 +1,1 @@
+"""DRON — maktab dron klubi."""
