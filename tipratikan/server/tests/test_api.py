@@ -39,7 +39,7 @@ def test_meta_and_demo_panel() -> None:
     assert "yugurish" in meta["kinds"]
     assert "in" in meta["kinds"]
     assert "uyqu" in meta["kinds"]
-    assert "oyin" in meta["kinds"]
+    assert "himoya" in meta["kinds"]
     assert "kuzatuv" in meta["rhythms"]
     assert "sanash" in meta["rhythms"]
     assert "foto" in meta["rhythms"]
