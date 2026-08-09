@@ -1,0 +1,1 @@
+"""XAYRIYA — maktab xayriya kampaniyalari."""
