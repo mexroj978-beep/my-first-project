@@ -1,0 +1,1 @@
+"""ASALARI — maktab asalarichilik jurnali."""
