@@ -1,0 +1,1 @@
+"""ISSIQXONA — maktab issiqxona jurnali."""
