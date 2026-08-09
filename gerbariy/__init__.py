@@ -1,0 +1,1 @@
+"""GERBARIY — maktab gerbariy jurnali."""
