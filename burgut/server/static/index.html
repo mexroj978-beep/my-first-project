@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BURGUT — Maktab burgut/qoya kuzatuvi jurnali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="pulse-orb" aria-hidden="true"></div>
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" id="brand-home">BURGUT</a>
+    <nav class="nav" id="nav">
+      <button type="button" class="nav-link" data-view="guest">Panel</button>
+      <button type="button" class="nav-link" data-view="staff">Kuzatuvchi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero view" id="view-home" data-active="true">
+      <p class="brand-mark">BURGUT</p>
+      <h1>Qoyadan osmonga — bitta jurnal.</h1>
+      <p class="lede">Qoya, ov, uchish va qanot kuzatuvlarini aniqliq bahosi bilan yuriting.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary" data-view="guest">Panelni ochish</button>
+        <button type="button" class="btn ghost" data-view="staff">Kuzatuvchi paneli</button>
+      </div>
+    </section>
+
+    <section class="panel view" id="view-guest" hidden>
+      <h2>Burgut / qoya paneli</h2>
+      <p class="sub">Kodni kiriting — kuzatuvlarni ko‘ring yoki yangisini yuboring.</p>
+      <form id="guest-form" class="inline-form">
+        <label>
+          <span>Panel kodi</span>
+          <input name="code" id="panel-code" maxlength="12" placeholder="7ABUR" autocomplete="off" required />
+        </label>
+        <button class="btn primary" type="submit">Ochish</button>
+      </form>
+      <p class="hint">Demo kod: <button type="button" class="linkish" id="use-demo">7ABUR</button></p>
+      <div id="guest-result" class="result" hidden></div>
+
+      <form id="public-entry-form" class="stack-form compact" hidden>
+        <h3>Yangi kuzatuv</h3>
+        <label>
+          <span>Sarlavha</span>
+          <input name="title" required minlength="2" maxlength="120" placeholder="Masalan: Ertalabki izlar" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Tur</span>
+            <select name="kind" id="public-kind"></select>
+          </label>
+          <label>
+            <span>Usul</span>
+            <select name="rhythm" id="public-rhythm"></select>
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Rol</span>
+            <select name="pillar" id="public-pillar"></select>
+          </label>
+          <label>
+            <span>Aniqliq (1–5)</span>
+            <input name="rating" type="number" min="1" max="5" value="3" required />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Sana</span>
+            <input name="date" type="date" />
+          </label>
+          <label>
+            <span>Sinf</span>
+            <input name="className" required maxlength="40" placeholder="7-A" />
+          </label>
+        </div>
+        <label>
+          <span>Mas’ul / kuzatuvchi</span>
+          <input name="author" required minlength="2" maxlength="80" placeholder="Ism familiya" />
+        </label>
+        <label>
+          <span>Kuzatuv / joylashuv</span>
+          <input name="practice" required minlength="5" maxlength="240" placeholder="Masalan: 8 iz, 2 yo‘nalish…" />
+        </label>
+        <label>
+          <span>Keyingi qadam</span>
+          <input name="nextStep" required minlength="5" maxlength="200" placeholder="Foto, o‘lchov, sanash…" />
+        </label>
+        <label>
+          <span>Aloqa</span>
+          <input name="contact" required minlength="5" maxlength="80" placeholder="+99890... yoki email" />
+        </label>
+        <label>
+          <span>Izoh</span>
+          <textarea name="notes" required minlength="5" maxlength="800" rows="3" placeholder="Qisqa izoh"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Yuborish</button>
+        <p class="form-note" id="public-entry-note" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel view" id="view-staff" hidden>
+      <h2>Kuzatuvchi paneli</h2>
+      <p class="sub">Ro‘yxatdan o‘ting, panel yarating, kuzatuvlarni boshqaring.</p>
+
+      <form id="register-form" class="stack-form" data-staff-step="register">
+        <label>
+          <span>Ism</span>
+          <input name="name" required minlength="2" maxlength="80" placeholder="Nilufar Saidova" />
+        </label>
+        <label>
+          <span>Telefon</span>
+          <input name="phone" required minlength="9" maxlength="20" placeholder="+99890..." />
+        </label>
+        <button class="btn primary" type="submit">Kirish</button>
+      </form>
+
+      <div id="staff-workspace" hidden>
+        <div class="staff-bar">
+          <p id="staff-hello"></p>
+          <button type="button" class="btn ghost small" id="logout-btn">Chiqish</button>
+        </div>
+
+        <form id="panel-form" class="stack-form compact">
+          <h3>Yangi panel</h3>
+          <div class="row-2">
+            <label>
+              <span>Panel nomi</span>
+              <input name="name" required minlength="2" maxlength="80" placeholder="7-A Burgut klubi 2026" />
+            </label>
+            <label>
+              <span>Maktab</span>
+              <input name="school" required minlength="2" maxlength="80" placeholder="1-son maktab" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Sinf</span>
+              <input name="className" maxlength="40" placeholder="7-A" />
+            </label>
+            <label>
+              <span>O‘quv yili</span>
+              <input name="term" maxlength="40" placeholder="2025–2026" />
+            </label>
+          </div>
+          <button class="btn primary" type="submit">Yaratish</button>
+        </form>
+
+        <form id="staff-entry-form" class="stack-form compact" hidden>
+          <h3>Kuzatuv qo‘shish</h3>
+          <input type="hidden" name="panelId" id="staff-panel-id" />
+          <label>
+            <span>Sarlavha</span>
+            <input name="title" required minlength="2" maxlength="120" />
+          </label>
+          <div class="row-2">
+            <label>
+              <span>Tur</span>
+              <select name="kind" id="staff-kind"></select>
+            </label>
+            <label>
+              <span>Usul</span>
+              <select name="rhythm" id="staff-rhythm"></select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Rol</span>
+              <select name="pillar" id="staff-pillar"></select>
+            </label>
+            <label>
+              <span>Aniqliq</span>
+              <input name="rating" type="number" min="1" max="5" value="3" required />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              <span>Sana</span>
+              <input name="date" type="date" />
+            </label>
+            <label>
+              <span>Sinf</span>
+              <input name="className" required maxlength="40" />
+            </label>
+          </div>
+          <label>
+            <span>Mas’ul / kuzatuvchi</span>
+            <input name="author" required minlength="2" maxlength="80" />
+          </label>
+          <label>
+            <span>Kuzatuv / joylashuv</span>
+            <input name="practice" required minlength="5" maxlength="240" />
+          </label>
+          <label>
+            <span>Keyingi qadam</span>
+            <input name="nextStep" required minlength="5" maxlength="200" />
+          </label>
+          <label>
+            <span>Aloqa</span>
+            <input name="contact" required minlength="5" maxlength="80" />
+          </label>
+          <label>
+            <span>Izoh</span>
+            <textarea name="notes" required minlength="5" maxlength="800" rows="3"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Saqlash</button>
+        </form>
+
+        <div id="staff-result" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>BURGUT · Maktab burgut/qoya kuzatuvi jurnali</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
