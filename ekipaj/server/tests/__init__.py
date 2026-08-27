@@ -1,1 +1,0 @@
-"""SKAFANDR tests."""
