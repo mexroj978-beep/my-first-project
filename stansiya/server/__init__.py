@@ -1,0 +1,1 @@
+"""STANSIYA server package."""
